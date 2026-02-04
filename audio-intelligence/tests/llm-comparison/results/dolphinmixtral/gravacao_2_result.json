@@ -1,0 +1,13 @@
+{
+  "gravacao": "2026-02-03_16_23_58.mp3",
+  "model": "dolphin-mixtral:latest",
+  "gravacao_index": 2,
+  "model_index": 2,
+  "transcript_length_chars": 203,
+  "prompt_prefix": "Analyze this audio transcript for behavioral insights using DISC profile framework:",
+  "success": true,
+  "output": "{\n    \"communication_style\": {\n        \"D\": 80,\n        \"I\": 50,\n        \"S\": 20,\n        \"C\": 60\n    },\n    \"key_behaviors\": [\n        \"Clear and direct communication style\",\n        \"Distinct patterns in speech\",\n        \"Focused on task completion\",\n        \"Calm and composed demeanor\"\n    ],\n    \"confidence_level\": 90,\n    \"summary\": \"The speaker exhibits a dominant 'D' behavioral pattern with a confident communication style. They are focused on task completion and maintain a calm composure. Distinct patterns in their speech indicate an inclination towards direct communication.\"\n}",
+  "error": null,
+  "response_time_seconds": 16.84948420524597,
+  "return_code": 0
+}

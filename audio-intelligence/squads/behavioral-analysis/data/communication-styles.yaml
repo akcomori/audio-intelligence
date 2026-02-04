@@ -1,0 +1,341 @@
+# Communication Style Indicators
+# How people prefer to communicate and interact
+
+communication_dimensions:
+  directness:
+    description: "Direct/blunt vs indirect/diplomatic"
+    range: "0-100 (0=very indirect, 100=very direct)"
+    very_direct:
+      score: 85-100
+      characteristics:
+        - says what they mean
+        - little sugar-coating
+        - might seem harsh
+        - cuts to point
+        - no beating around bush
+      keywords:
+        - direto
+        - claro
+        - sem rodeios
+        - objetivo
+        - franco
+      phrases:
+        - "na verdade"
+        - "para ser honesto"
+        - "não vai funcionar"
+        - "a realidade é"
+
+    diplomatic:
+      score: 15-30
+      characteristics:
+        - softens messages
+        - considers feelings
+        - tactful
+        - careful wording
+        - hints instead of stating
+      keywords:
+        - talvez
+        - poderia ser
+        - considerando
+        - delicadamente
+        - diplomaticamente
+      phrases:
+        - "você pode querer considerar"
+        - "tudo bem, mas"
+        - "acho que poderia"
+        - "de forma gentil"
+
+  formality:
+    description: "Formal/professional vs casual/friendly"
+    range: "0-100 (0=very casual, 100=very formal)"
+    very_formal:
+      score: 80-100
+      characteristics:
+        - uses formal language
+        - proper titles
+        - structured speech
+        - professional tone
+        - respectful distance
+      keywords:
+        - senhor
+        - senhora
+        - professor
+        - portanto
+        - conforme
+        - considerando
+      phrases:
+        - "permita-me"
+        - "em minha opinião"
+        - "mediante aprovação"
+        - "conforme estabelecido"
+
+    very_casual:
+      score: 0-20
+      characteristics:
+        - colloquial language
+        - slang
+        - informal tone
+        - friendly approach
+        - first names
+      keywords:
+        - cara
+        - véio
+        - tipo
+        - legal
+        - maneiro
+      phrases:
+        - "tipo"
+        - "sabe?"
+        - "é isso aí"
+        - "tranquilo"
+
+  detail_orientation:
+    description: "Big-picture vs detail-focused"
+    range: "0-100 (0=big picture, 100=detail-focused)"
+    detail_focused:
+      score: 75-100
+      characteristics:
+        - focuses on specifics
+        - wants numbers/data
+        - technical details
+        - precise language
+        - meticulous
+      keywords:
+        - especificamente
+        - exatamente
+        - dados
+        - detalhes
+        - precisamente
+      phrases:
+        - "qual é o número exato"
+        - "os detalhes mostram"
+        - "conforme os dados"
+
+    big_picture:
+      score: 0-25
+      characteristics:
+        - overlooks details
+        - wants summary
+        - high level
+        - broad strokes
+        - conceptual
+      keywords:
+        - essencialmente
+        - basicamente
+        - em suma
+        - grosso modo
+      phrases:
+        - "de forma geral"
+        - "em resumo"
+        - "no fim das contas"
+
+  emotional_expression:
+    description: "Reserved/analytical vs expressive/emotional"
+    range: "0-100 (0=reserved, 100=very expressive)"
+    very_expressive:
+      score: 75-100
+      characteristics:
+        - shares feelings openly
+        - emotional tone
+        - animated
+        - uses emotional words
+        - varies intonation
+      keywords:
+        - sinto
+        - amo
+        - odeio
+        - incrível
+        - pior
+        - melhor
+      phrases:
+        - "é muito emocionante"
+        - "me sinto péssimo"
+        - "adorei"
+        - "que horror"
+
+    reserved:
+      score: 0-25
+      characteristics:
+        - minimal emotion
+        - controlled tone
+        - factual
+        - logical focus
+        - steady demeanor
+      keywords:
+        - observo
+        - consto
+        - aparentemente
+        - possivelmente
+        - provável
+      phrases:
+        - "aparentemente"
+        - "segundo os dados"
+        - "logicamente"
+        - "sem emoção"
+
+# Communication Channel Preferences
+channel_preferences:
+  synchronous_async:
+    synchronous:
+      description: "Prefers real-time communication"
+      channels:
+        - voice calls
+        - in-person meetings
+        - video calls
+        - live chat
+      keywords:
+        - agora
+        - imediato
+        - ao vivo
+        - conversa
+      phrases:
+        - "vamos ligar"
+        - "preciso resposta agora"
+        - "melhor falar pessoalmente"
+
+    asynchronous:
+      description: "Prefers time to think and respond"
+      channels:
+        - email
+        - documents
+        - recorded messages
+        - written summaries
+      keywords:
+        - depois
+        - refletir
+        - documento
+        - escrita
+      phrases:
+        - "manda por email"
+        - "deixa eu ler"
+        - "preciso de tempo"
+
+  structured_flowing:
+    structured:
+      description: "Likes agenda, order, structure"
+      characteristics:
+        - prefers meetings with agenda
+        - wants clear objectives
+        - organized approach
+      keywords:
+        - agenda
+        - pauta
+        - estruturado
+        - organizado
+
+    flowing:
+      description: "Prefers conversational, organic flow"
+      characteristics:
+        - organic conversation
+        - goes where it leads
+        - flexible
+      keywords:
+        - fluxo
+        - conversa
+        - natural
+        - flexível
+
+  depth_breadth:
+    depth:
+      description: "Deep dive into few topics"
+      characteristics:
+        - wants to explore thoroughly
+        - focused discussion
+        - deep understanding
+      keywords:
+        - aprofundar
+        - detalhe
+        - completo
+        - profundo
+
+    breadth:
+      description: "Survey many topics briefly"
+      characteristics:
+        - wants overview
+        - touches many areas
+        - quick overview
+      keywords:
+        - visão geral
+        - múltiplos
+        - diversos
+        - rápido
+
+# Interaction Styles
+interaction_styles:
+  driver:
+    description: "Results-focused, action-oriented"
+    keywords:
+      - resultado
+      - ação
+      - rápido
+      - meta
+    communication:
+      - gets to point
+      - focuses on outcomes
+      - impatient with process
+
+  expressive:
+    description: "People-focused, enthusiastic"
+    keywords:
+      - pessoas
+      - energia
+      - empolgação
+      - diversão
+    communication:
+      - storytelling
+      - animated
+      - engaging
+
+  amiable:
+    description: "Relationship-focused, supportive"
+    keywords:
+      - relação
+      - apoio
+      - harmonia
+      - compreensão
+    communication:
+      - listening
+      - empathetic
+      - patient
+
+  analytical:
+    description: "Data-focused, systematic"
+    keywords:
+      - dados
+      - análise
+      - processo
+      - precisão
+    communication:
+      - detailed
+      - logical
+      - thorough
+
+# Recommendations for communication adjustment
+adjustment_recommendations:
+  for_driver:
+    - be concise and results-focused
+    - provide timelines
+    - emphasize efficiency
+    - skip unnecessary details
+    - get to point quickly
+
+  for_expressive:
+    - engage with enthusiasm
+    - use stories and examples
+    - acknowledge feelings
+    - maintain energy
+    - include fun elements
+
+  for_amiable:
+    - be patient and supportive
+    - acknowledge feelings
+    - build trust gradually
+    - give time to adjust
+    - be consistent
+
+  for_analytical:
+    - provide data and evidence
+    - show methodology
+    - be systematic
+    - allow time for analysis
+    - provide documentation

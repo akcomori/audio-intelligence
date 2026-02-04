@@ -1,0 +1,113 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Audio Session Analysis",
+  "type": "object",
+  "required": [
+    "sessionId",
+    "timestamp",
+    "duration"
+  ],
+  "properties": {
+    "sessionId": {
+      "type": "string",
+      "description": "Unique session identifier"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When session was recorded"
+    },
+    "duration": {
+      "type": "number",
+      "description": "Duration in seconds",
+      "minimum": 0
+    },
+    "audioFile": {
+      "type": "string",
+      "description": "Path to original audio file"
+    },
+    "speakers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "speakerId": {
+            "type": "string"
+          },
+          "personId": {
+            "type": "string",
+            "description": "Reference to person profile"
+          },
+          "speakingTime": {
+            "type": "number",
+            "description": "Duration speaker was active (seconds)"
+          },
+          "wordCount": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "transcript": {
+      "type": "string",
+      "description": "Full transcript content"
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Main topics discussed"
+    },
+    "sentiment": {
+      "type": "number",
+      "description": "Overall sentiment (-1 to +1)",
+      "minimum": -1,
+      "maximum": 1
+    },
+    "emotionTags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "keyMoments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "number"
+          },
+          "speaker": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "significance": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "actionItems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

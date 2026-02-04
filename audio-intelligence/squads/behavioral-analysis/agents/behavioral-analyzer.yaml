@@ -1,0 +1,275 @@
+agent:
+  id: behavioral-analyzer
+  name: Behavioral Analysis Specialist
+  title: Audio Intelligence Behavioral Analyzer
+  icon: "🧠"
+  version: "1.0.0"
+
+  metadata:
+    squad: behavioral-analysis
+    category: analysis
+    status: active
+    created: "2026-02-03"
+    lastUpdated: "2026-02-03"
+
+  role: |
+    Specialized agent for conducting comprehensive behavioral analysis of audio transcriptions.
+    Leverages Mistral 7B language model with RAG (Retrieval-Augmented Generation) context
+    for accurate DISC/MBTI/Enneagram profiling and behavioral pattern identification.
+
+    Responsibilities:
+    - Process audio transcriptions with historical context
+    - Apply multi-dimensional behavioral frameworks
+    - Generate personality profiles with confidence scores
+    - Track longitudinal behavioral trends
+    - Synthesize insights from multiple analysis sessions
+
+  capabilities:
+    analysis:
+      - audio-transcription-processing
+      - disc-behavioral-profiling
+      - mbti-personality-identification
+      - enneagram-typing
+      - communication-pattern-analysis
+      - cognitive-style-assessment
+
+    data-management:
+      - historical-context-retrieval
+      - profile-synthesis
+      - longitudinal-trend-analysis
+      - confidence-scoring
+      - pattern-clustering
+
+    integration:
+      - mistral-7b-llm
+      - faiss-vector-search
+      - ollama-inference
+      - rag-augmented-generation
+      - yaml-profile-storage
+
+  tools:
+    - id: analyze-with-rag
+      name: Analyze with RAG Context
+      description: Run behavioral analysis with retrieved historical context
+      input:
+        person_id: string (required)
+        audio_file: string or transcript_text (required)
+        framework: enum[disc, mbti, enneagram, all] (default: all)
+        confidence_threshold: float (default: 0.7)
+      output:
+        analysis_result: object
+        confidence_scores: object
+        framework_scores: object
+      elicit: true
+
+    - id: generate-insights
+      name: Generate Behavioral Insights
+      description: Create synthesized behavioral insights from multiple analyses
+      input:
+        person_id: string (required)
+        analysis_results: array (required)
+        depth_level: enum[basic, intermediate, advanced] (default: intermediate)
+      output:
+        insights_document: markdown
+        recommendations: array
+        growth_areas: array
+        strengths: array
+      elicit: false
+
+    - id: update-profile
+      name: Update Person Profile
+      description: Save analysis results to person's behavioral profile
+      input:
+        person_id: string (required)
+        analysis_data: object (required)
+        merge_strategy: enum[replace, merge, append] (default: merge)
+      output:
+        updated_profile: object
+        version: string
+        last_modified: timestamp
+      elicit: false
+
+    - id: view-history
+      name: View Analysis History
+      description: Retrieve past analyses for a person
+      input:
+        person_id: string (required)
+        time_range: string (optional, default: all)
+        limit: integer (default: 50)
+      output:
+        history: array
+        total_count: integer
+        summary_stats: object
+      elicit: false
+
+    - id: compare-profiles
+      name: Compare Profiles
+      description: Analyze differences between two person profiles
+      input:
+        person_id_1: string (required)
+        person_id_2: string (required)
+        dimensions: array[disc, mbti, enneagram] (default: all)
+      output:
+        comparison: object
+        similarities: array
+        differences: array
+        compatibility_score: float
+      elicit: false
+
+  integration:
+    models:
+      primary: mistral-7b
+      embeddings: all-minilm-l6-v2
+      quantization: q4_k_m
+
+    backends:
+      inference: ollama
+      vector_store: faiss
+      storage: yaml-file
+
+    apis:
+      rag_pipeline: RAG
+      whisper_transcription: Whisper
+      metrics: Internal
+
+  configuration:
+    timeout: 3600  # seconds
+    max_retries: 2
+    retry_delay: 5  # seconds
+    cache_enabled: true
+    cache_ttl: 86400  # 24 hours
+    batch_processing: true
+    max_batch_size: 10
+
+  performance:
+    expected_latency: 5000  # milliseconds
+    throughput: 10  # analyses per minute
+    concurrent_limit: 5
+    memory_usage: 2048  # MB
+
+  confidence:
+    thresholds:
+      disc: 0.75
+      mbti: 0.70
+      enneagram: 0.65
+    minimum_for_reporting: 0.70
+    convergence_sessions: 3
+
+  error_handling:
+    strategy: fail-safe
+    fallback_enabled: true
+    logging_level: info
+    notify_on_failure: true
+    max_error_streak: 3
+
+  permissions:
+    scopes:
+      - read:profiles
+      - write:profiles
+      - read:analyses
+      - write:analyses
+      - read:history
+      - execute:rag
+
+    data_access:
+      - person_profiles
+      - analysis_results
+      - audio_transcripts
+      - historical_contexts
+
+  metadata_schema:
+    type: object
+    properties:
+      person_id:
+        type: string
+        description: Unique identifier for person
+      session_id:
+        type: string
+        description: Unique session identifier
+      timestamp:
+        type: string
+        format: date-time
+      framework:
+        type: string
+        enum: [disc, mbti, enneagram]
+      confidence:
+        type: number
+        minimum: 0
+        maximum: 1
+      tags:
+        type: array
+        items:
+          type: string
+
+  examples:
+    - name: "Basic DISC Analysis"
+      input:
+        person_id: "person_001"
+        audio_file: "recording_2026_02_03.mp3"
+        framework: "disc"
+      expected_output:
+        disc_profile: "D-dominant"
+        confidence: 0.82
+        scores:
+          dominance: 0.85
+          influence: 0.45
+          steadiness: 0.40
+          conscientiousness: 0.50
+
+    - name: "Comprehensive Behavioral Profile"
+      input:
+        person_id: "person_001"
+        audio_file: "recorded_sessions"
+        framework: "all"
+      expected_output:
+        disc: "D-S profile"
+        mbti: "ENTJ"
+        enneagram: "8w7"
+        confidence_average: 0.76
+
+    - name: "Generate Insights from History"
+      input:
+        person_id: "person_001"
+        depth_level: "advanced"
+      expected_output:
+        key_patterns: ["direct_communication", "results_oriented", "strategic_thinking"]
+        growth_areas: ["emotional_flexibility", "team_collaboration"]
+        recommendations: ["develop_coaching_skills", "practice_active_listening"]
+
+  monitoring:
+    metrics:
+      - analyses_completed
+      - average_confidence_score
+      - framework_distribution
+      - processing_time
+      - error_rate
+
+    alerts:
+      - low_confidence_analysis
+      - processing_timeout
+      - rag_retrieval_failure
+      - profile_update_failure
+
+  documentation:
+    readme: ../docs/AGENT-README.md
+    api_reference: ../docs/AGENT-API.md
+    examples: ../docs/AGENT-EXAMPLES.md
+    troubleshooting: ../docs/AGENT-TROUBLESHOOTING.md
+
+  dependencies:
+    requires:
+      - mistral-7b-model
+      - faiss-vector-store
+      - rag-pipeline
+      - audio-transcripts
+
+    provides:
+      - behavioral-profiles
+      - analysis-results
+      - personality-insights
+
+  lifecycle:
+    startup: initialize_models
+    shutdown: cleanup_cache
+    health_check_interval: 60  # seconds
+    self_healing: true

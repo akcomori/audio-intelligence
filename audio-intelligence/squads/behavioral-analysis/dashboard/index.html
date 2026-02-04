@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Intelligence - Behavioral Analysis Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="logo">🧠 Audio Intelligence</h1>
+                <p class="tagline">Behavioral Analysis Dashboard</p>
+            </div>
+
+            <div class="search-section">
+                <input
+                    type="text"
+                    id="search-people"
+                    placeholder="Search people..."
+                    class="search-input"
+                >
+                <div id="search-results" class="search-results"></div>
+            </div>
+
+            <div class="people-list">
+                <h3 class="section-title">People Analyzed</h3>
+                <div id="people-container" class="people-items">
+                    <div class="empty-state">No people analyzed yet</div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button id="btn-new-analysis" class="btn btn-primary btn-block">
+                    ➕ New Analysis
+                </button>
+                <button id="btn-export" class="btn btn-secondary btn-block">
+                    📥 Export Data
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="topbar">
+                <div class="topbar-left">
+                    <h2 id="person-name" class="person-title">Select a Person</h2>
+                    <p id="person-subtitle" class="person-subtitle"></p>
+                </div>
+                <div class="topbar-right">
+                    <div class="info-badge">
+                        <span id="analysis-count" class="badge-value">0</span>
+                        <span class="badge-label">Analyses</span>
+                    </div>
+                    <div class="info-badge">
+                        <span id="last-analysis" class="badge-value">—</span>
+                        <span class="badge-label">Last Analysis</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <div id="empty-view" class="empty-view">
+                    <div class="empty-state-large">
+                        <p class="emoji">🎯</p>
+                        <h3>Welcome to Behavioral Analysis</h3>
+                        <p>Select a person from the list or start a new analysis to begin</p>
+                    </div>
+                </div>
+
+                <div id="detail-view" class="detail-view" style="display: none;">
+                    <!-- Profile Section -->
+                    <section class="section profile-section">
+                        <h3 class="section-title">Current Profile</h3>
+                        <div class="profile-grid">
+                            <!-- DISC Profile -->
+                            <div class="profile-card">
+                                <h4 class="card-title">DISC Profile</h4>
+                                <div class="disc-display">
+                                    <div id="disc-primary" class="profile-badge primary">—</div>
+                                    <div class="badge-label">Primary</div>
+                                </div>
+                                <canvas id="disc-chart" class="small-chart"></canvas>
+                                <p id="disc-description" class="profile-description"></p>
+                                <div class="confidence-bar">
+                                    <div class="bar-label">Confidence</div>
+                                    <div class="progress-bar">
+                                        <div id="disc-confidence" class="progress-fill" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- MBTI Profile -->
+                            <div class="profile-card">
+                                <h4 class="card-title">MBTI Type</h4>
+                                <div class="mbti-display">
+                                    <div id="mbti-type" class="profile-badge primary">—</div>
+                                    <div class="badge-label">Personality Type</div>
+                                </div>
+                                <canvas id="mbti-chart" class="small-chart"></canvas>
+                                <p id="mbti-description" class="profile-description"></p>
+                                <div class="confidence-bar">
+                                    <div class="bar-label">Confidence</div>
+                                    <div class="progress-bar">
+                                        <div id="mbti-confidence" class="progress-fill" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Enneagram Profile -->
+                            <div class="profile-card">
+                                <h4 class="card-title">Enneagram Type</h4>
+                                <div class="enneagram-display">
+                                    <div id="enneagram-type" class="profile-badge primary">—</div>
+                                    <div id="enneagram-wing" class="profile-badge secondary">—</div>
+                                    <div class="badge-label">Type & Wing</div>
+                                </div>
+                                <canvas id="enneagram-chart" class="small-chart"></canvas>
+                                <p id="enneagram-description" class="profile-description"></p>
+                                <div class="confidence-bar">
+                                    <div class="bar-label">Confidence</div>
+                                    <div class="progress-bar">
+                                        <div id="enneagram-confidence" class="progress-fill" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Analysis History -->
+                    <section class="section history-section">
+                        <h3 class="section-title">Analysis History</h3>
+                        <div class="history-controls">
+                            <select id="filter-framework" class="select-control">
+                                <option value="">All Frameworks</option>
+                                <option value="disc">DISC</option>
+                                <option value="mbti">MBTI</option>
+                                <option value="enneagram">Enneagram</option>
+                            </select>
+                        </div>
+                        <div id="history-timeline" class="history-timeline">
+                            <div class="empty-state">No analyses yet</div>
+                        </div>
+                    </section>
+
+                    <!-- Insights Panel -->
+                    <section class="section insights-section">
+                        <h3 class="section-title">Behavioral Insights</h3>
+
+                        <div class="insights-grid">
+                            <!-- Patterns -->
+                            <div class="insight-card">
+                                <h4 class="insight-title">Key Patterns</h4>
+                                <div id="patterns-list" class="insight-list">
+                                    <div class="empty-state">No patterns identified yet</div>
+                                </div>
+                            </div>
+
+                            <!-- Strengths -->
+                            <div class="insight-card">
+                                <h4 class="insight-title">Strengths</h4>
+                                <div id="strengths-list" class="insight-list">
+                                    <div class="empty-state">No strengths identified yet</div>
+                                </div>
+                            </div>
+
+                            <!-- Growth Areas -->
+                            <div class="insight-card">
+                                <h4 class="insight-title">Growth Areas</h4>
+                                <div id="growth-list" class="insight-list">
+                                    <div class="empty-state">No growth areas identified yet</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recommendations -->
+                        <div class="recommendations-section">
+                            <h4 class="insight-title">Recommendations</h4>
+                            <div id="recommendations-list" class="recommendation-list">
+                                <div class="empty-state">No recommendations yet</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Trends Chart -->
+                    <section class="section trends-section">
+                        <h3 class="section-title">Sentiment & Consistency Trends</h3>
+                        <canvas id="trends-chart" class="large-chart"></canvas>
+                        <div class="trend-stats">
+                            <div class="stat-box">
+                                <span class="stat-label">Consistency Score</span>
+                                <span id="consistency-score" class="stat-value">—</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-label">Average Confidence</span>
+                                <span id="avg-confidence" class="stat-value">—</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-label">Latest Update</span>
+                                <span id="latest-update" class="stat-value">—</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Controls -->
+                    <section class="section controls-section">
+                        <h3 class="section-title">Actions</h3>
+                        <div class="controls-grid">
+                            <button id="btn-analyze-new" class="btn btn-primary">
+                                🎙️ Analyze New Audio
+                            </button>
+                            <button id="btn-upload-file" class="btn btn-secondary">
+                                📤 Upload Audio File
+                            </button>
+                            <button id="btn-export-profile" class="btn btn-secondary">
+                                📄 Export Profile
+                            </button>
+                            <button id="btn-delete-person" class="btn btn-danger">
+                                🗑️ Delete Person
+                            </button>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- New Analysis Modal -->
+    <div id="modal-new-analysis" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>New Behavioral Analysis</h2>
+                <button class="modal-close" data-modal="modal-new-analysis">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-new-analysis">
+                    <div class="form-group">
+                        <label for="input-person-name">Person Name</label>
+                        <input type="text" id="input-person-name" required placeholder="Enter person name">
+                    </div>
+                    <div class="form-group">
+                        <label for="input-audio-file">Audio File</label>
+                        <input type="file" id="input-audio-file" accept="audio/*" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="input-framework">Framework</label>
+                        <select id="input-framework">
+                            <option value="all">All (DISC + MBTI + Enneagram)</option>
+                            <option value="disc">DISC Only</option>
+                            <option value="mbti">MBTI Only</option>
+                            <option value="enneagram">Enneagram Only</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="input-tags">Tags</label>
+                        <input type="text" id="input-tags" placeholder="e.g., quarterly-review, coaching">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-modal="modal-new-analysis">Cancel</button>
+                <button id="btn-submit-analysis" class="btn btn-primary">Start Analysis</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Audio Modal -->
+    <div id="modal-upload-audio" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Upload Audio File</h2>
+                <button class="modal-close" data-modal="modal-upload-audio">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="upload-drop-zone" class="upload-drop-zone">
+                    <p class="emoji">📁</p>
+                    <p>Drop audio file here or click to select</p>
+                    <input type="file" id="upload-file-input" accept="audio/*" style="display: none;">
+                </div>
+                <div id="upload-progress" class="upload-progress" style="display: none;">
+                    <div class="progress-bar">
+                        <div id="upload-progress-fill" class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <p id="upload-status">Uploading...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p id="loading-text">Processing...</p>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

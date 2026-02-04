@@ -1,0 +1,252 @@
+# Cognitive Style Indicators
+# Identifies how people think and process information
+
+cognitive_dimensions:
+  abstract_vs_concrete:
+    description: "How abstract vs concrete is thinking"
+    range: "-100 (Concrete) to +100 (Abstract)"
+    concrete_indicators:
+      keywords:
+        - fatos
+        - específico
+        - realidade
+        - presente
+        - prático
+        - concreto
+        - tangível
+        - exemplo
+      behaviors:
+        - uses specific examples
+        - focuses on current reality
+        - practical orientation
+        - "just the facts" approach
+    abstract_indicators:
+      keywords:
+        - teoria
+        - conceito
+        - padrão
+        - futuro
+        - ideia
+        - significado
+        - possível
+        - meta
+      behaviors:
+        - big picture thinking
+        - theoretical orientation
+        - pattern recognition
+        - "what if" scenarios
+
+  analytical_vs_intuitive:
+    description: "Analytical step-by-step vs intuitive holistic"
+    range: "-100 (Intuitive) to +100 (Analytical)"
+    analytical_indicators:
+      keywords:
+        - análise
+        - dados
+        - método
+        - sistema
+        - lógica
+        - processo
+        - evidência
+        - razão
+      behaviors:
+        - breaks down problems
+        - wants data
+        - systematic approach
+        - methodical
+        - logical sequence
+    intuitive_indicators:
+      keywords:
+        - sensação
+        - instinto
+        - vibe
+        - apresentimento
+        - conexão
+        - padrão
+        - fluxo
+        - leap
+      behaviors:
+        - jumps to conclusions
+        - gut feeling approach
+        - connects dots quickly
+        - holistic view
+
+  verbal_vs_visual:
+    description: "Prefers verbal/linguistic vs visual/spatial"
+    range: "-100 (Visual) to +100 (Verbal)"
+    verbal_indicators:
+      keywords:
+        - diga
+        - escuta
+        - história
+        - narrativa
+        - conversação
+        - descrição
+        - palavra
+        - diálogo
+      behaviors:
+        - talks through problems
+        - strong with words
+        - storytelling
+        - likes discussion
+        - articulate
+    visual_indicators:
+      keywords:
+        - veja
+        - imagem
+        - visualizar
+        - diagrama
+        - gráfico
+        - espacial
+        - cor
+        - forma
+      behaviors:
+        - draws/sketches
+        - visual learning preference
+        - spatial reasoning
+        - "show me" approach
+        - visual thinker
+
+  linear_vs_nonlinear:
+    description: "Sequential logical thinking vs multidimensional"
+    range: "-100 (Non-linear) to +100 (Linear)"
+    linear_indicators:
+      keywords:
+        - primeiro
+        - então
+        - passo a passo
+        - sequência
+        - ordem
+        - após
+        - antes
+        - seguindo
+      behaviors:
+        - step-by-step reasoning
+        - sequential thinking
+        - follows procedures
+        - organized timeline
+        - logical progression
+    nonlinear_indicators:
+      keywords:
+        - além disso
+        - simultaneamente
+        - paralelo
+        - múltiplo
+        - interconectado
+        - circular
+        - complexo
+        - integrado
+      behaviors:
+        - multitasking
+        - holistic understanding
+        - sees interconnections
+        - handles complexity
+        - web thinking
+
+  convergent_vs_divergent:
+    description: "Focuses solutions vs generates multiple options"
+    range: "-100 (Divergent) to +100 (Convergent)"
+    convergent_indicators:
+      keywords:
+        - solução
+        - resposta
+        - decisão
+        - conclusão
+        - correto
+        - melhor
+        - pronto
+        - finalizar
+      behaviors:
+        - closure-seeking
+        - wants single best answer
+        - decisive
+        - efficient
+        - focused
+    divergent_indicators:
+      keywords:
+        - possível
+        - opção
+        - alternativa
+        - explorar
+        - questionar
+        - criativo
+        - novas ideias
+        - brainstorm
+      behaviors:
+        - generates many options
+        - creative thinking
+        - open-ended approach
+        - exploratory
+        - flexible
+
+# Learning Style Indicators (related to cognition)
+learning_styles:
+  visual_learner:
+    preferences:
+      - diagrams
+      - charts
+      - written instructions
+      - color
+      - spatial layout
+    keywords: [veja, diagrama, mapa, imagem]
+
+  auditory_learner:
+    preferences:
+      - listening
+      - discussion
+      - audio content
+      - verbal instruction
+      - rhythm
+    keywords: [ouça, discuta, fale, som]
+
+  kinesthetic_learner:
+    preferences:
+      - hands-on
+      - movement
+      - experience
+      - doing
+      - practice
+    keywords: [sinta, experimente, faça, toque]
+
+  reading_writing_learner:
+    preferences:
+      - reading
+      - writing
+      - note-taking
+      - lists
+      - words
+    keywords: [leia, escreva, nota, lista]
+
+# Problem-solving Approaches
+problem_solving:
+  analytical_problem_solver:
+    approach: "Break down, analyze, systematic"
+    keywords: [problema, análise, método, solução]
+    phrases:
+      - "vamos analisar"
+      - "passo a passo"
+      - "qual é o problema raiz"
+
+  intuitive_problem_solver:
+    approach: "Holistic, pattern-based, rapid"
+    keywords: [sensação, apresentimento, conexão, solução]
+    phrases:
+      - "sinto que"
+      - "vejo o padrão"
+      - "a resposta é"
+
+  creative_problem_solver:
+    approach: "Innovative, unconventional, divergent"
+    keywords: [criativo, novo, original, diferente]
+    phrases:
+      - "e se"
+      - "algo novo"
+      - "ideia louca"
+
+  practical_problem_solver:
+    approach: "Pragmatic, efficient, results-oriented"
+    keywords: [prático, funciona, rápido, resultado]
+    phrases:
+      - "vamos fazer"
+      - "qual é o resultado"
+      - "teste"

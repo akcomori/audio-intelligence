@@ -1,0 +1,23 @@
+{
+  "test_session": {
+    "date": "2026-02-03",
+    "timestamp": "18:24:13",
+    "total_gravacoes": 2
+  },
+  "gravacoes": [
+    {
+      "id": 1,
+      "filename": "2026-02-03_16_02_59.mp3",
+      "size_kb": 294,
+      "duration_estimate": "short",
+      "path": "/Users/macarturomori/projetos-a/audio-intelligence/tests/llm-comparison/input/2026-02-03_16_02_59.mp3"
+    },
+    {
+      "id": 2,
+      "filename": "2026-02-03_16_23_58.mp3",
+      "size_kb": 446,
+      "duration_estimate": "short-medium",
+      "path": "/Users/macarturomori/projetos-a/audio-intelligence/tests/llm-comparison/input/2026-02-03_16_23_58.mp3"
+    }
+  ]
+}

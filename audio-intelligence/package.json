@@ -1,0 +1,36 @@
+{
+  "name": "audio-intelligence",
+  "version": "1.0.0",
+  "description": "Sistema de captura e análise comportamental de áudio com DISC, MBTI e Enneagram",
+  "main": "index.js",
+  "scripts": {
+    "process-audio": "node scripts/process-pipeline.js",
+    "dashboard": "open data/dashboard/index.html",
+    "analyze": "node scripts/behavioral-analyzer.js",
+    "profile": "node scripts/profile-manager.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "audio",
+    "transcription",
+    "behavioral-analysis",
+    "DISC",
+    "MBTI",
+    "Enneagram"
+  ],
+  "author": "You",
+  "license": "MIT",
+  "dependencies": {
+    "chart.js": "^4.4.0",
+    "compromise": "^14.13.0",
+    "handlebars": "^4.7.8",
+    "js-yaml": "^4.1.0",
+    "natural": "^6.10.0",
+    "sentiment": "^5.0.2"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

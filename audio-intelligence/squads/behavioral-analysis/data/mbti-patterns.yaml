@@ -1,0 +1,286 @@
+# MBTI Type Indicators Database
+# Linguistic and behavioral patterns for MBTI assessment
+
+# Dimension 1: Extraversion (E) vs Introversion (I)
+extraversion_vs_introversion:
+  extraversion:
+    indicators:
+      - fala muito
+      - interrompe frequentemente
+      - energia em grupo
+      - busca aprovação
+      - brainstorming em grupo
+      - socializa
+      - "rapid-fire" speech
+      - thinks out loud
+    keywords:
+      - "vamos"
+      - "juntos"
+      - "todos"
+      - "nós"
+      - "grupo"
+    phrases:
+      - "let's discuss"
+      - "what does everyone think"
+      - "let's collaborate"
+      - "grupo de trabalho"
+    confidence_weight: 1.0
+
+  introversion:
+    indicators:
+      - pausas longas
+      - reflexivo antes de falar
+      - energia em conversa 1:1
+      - prepara respostas
+      - escuta atentamente
+      - thinks before speaking
+      - focused on depth
+    keywords:
+      - "deixa eu pensar"
+      - "precisar considerar"
+      - "individualmente"
+      - "em detalhe"
+    phrases:
+      - "let me think about it"
+      - "I prefer working alone"
+      - "individual contribution"
+      - "give me time to process"
+    confidence_weight: 1.0
+
+# Dimension 2: Intuition (N) vs Sensing (S)
+intuition_vs_sensing:
+  intuition:
+    indicators:
+      - big-picture thinking
+      - future-focused
+      - abstract concepts
+      - connections between ideas
+      - theoretical discussion
+      - metaphors
+      - possibilities
+      - big ideas
+    keywords:
+      - futuro
+      - possível
+      - potencial
+      - conceito
+      - ideia
+      - padrão
+      - possibilidades
+      - visão
+    phrases:
+      - "imagine if"
+      - "the potential is"
+      - "here's the vision"
+      - "connecting the dots"
+      - "that could mean"
+    confidence_weight: 1.0
+
+  sensing:
+    indicators:
+      - present-focused
+      - concrete facts
+      - practical details
+      - "what is vs what could be"
+      - step-by-step
+      - specific examples
+      - tangible results
+    keywords:
+      - hoje
+      - fatos
+      - concreto
+      - específico
+      - realidade
+      - presente
+      - prático
+      - detalhe
+    phrases:
+      - "the facts are"
+      - "let's be specific"
+      - "in reality"
+      - "step by step"
+      - "concrete evidence"
+    confidence_weight: 1.0
+
+# Dimension 3: Thinking (T) vs Feeling (F)
+thinking_vs_feeling:
+  thinking:
+    indicators:
+      - logic-based arguments
+      - objective criteria
+      - principles over people
+      - critical analysis
+      - debates ideas
+      - "fair but firm"
+      - problem-solving focus
+      - fairness
+    keywords:
+      - lógica
+      - análise
+      - princípio
+      - objetivo
+      - critério
+      - razão
+      - justo
+      - imparcial
+    phrases:
+      - "logically speaking"
+      - "the principle is"
+      - "analyze the problem"
+      - "from an objective standpoint"
+      - "what's the logical approach"
+    confidence_weight: 1.0
+
+  feeling:
+    indicators:
+      - values-based arguments
+      - people implications
+      - emotional tone
+      - concern for impact
+      - personal connection
+      - harmony-seeking
+      - people focus
+    keywords:
+      - sente
+      - valor
+      - pessoas
+      - impacto
+      - empatia
+      - harmonia
+      - relação
+      - preocupação
+    phrases:
+      - "how do people feel"
+      - "it matters because"
+      - "the human impact"
+      - "I care about"
+      - "let's consider everyone"
+    confidence_weight: 1.0
+
+# Dimension 4: Judging (J) vs Perceiving (P)
+judging_vs_perceiving:
+  judging:
+    indicators:
+      - structured planning
+      - prefers decisions made
+      - organized approach
+      - timeline focus
+      - closure-seeking
+      - "decided" attitude
+      - scheduled
+      - task-focused
+    keywords:
+      - plano
+      - agenda
+      - prazo
+      - decidido
+      - estrutura
+      - sistema
+      - organizado
+      - fechado
+    phrases:
+      - "here's the plan"
+      - "let's finalize"
+      - "we need a deadline"
+      - "let me organize this"
+      - "on schedule"
+    confidence_weight: 1.0
+
+  perceiving:
+    indicators:
+      - flexible approach
+      - options open
+      - adaptive
+      - "go with the flow"
+      - last-minute work
+      - spontaneous
+      - "keep options open"
+      - process-focused
+    keywords:
+      - flexível
+      - opção
+      - adaptável
+      - espontâneo
+      - processo
+      - emergente
+      - fluindo
+      - aberto
+    phrases:
+      - "we can adjust"
+      - "let's see how it goes"
+      - "keep our options open"
+      - "we'll figure it out"
+      - "flexible approach"
+    confidence_weight: 1.0
+
+# Type Descriptions
+types:
+  INTJ:
+    nickname: "The Mastermind"
+    description: "Strategic, independent, perfectionist"
+    keywords: [strategy, system, plan, independence]
+  INTP:
+    nickname: "The Logician"
+    description: "Analytical, curious, detached"
+    keywords: [analyze, understand, theory, idea]
+  ENTJ:
+    nickname: "The Commander"
+    description: "Strategic leader, natural executive"
+    keywords: [lead, strategy, efficient, results]
+  ENTP:
+    nickname: "The Debater"
+    description: "Creative, argumentative, intellectually playful"
+    keywords: [debate, explore, challenge, question]
+  INFJ:
+    nickname: "The Advocate"
+    description: "Idealistic, insightful, principled"
+    keywords: [vision, authentic, purpose, people]
+  INFP:
+    nickname: "The Mediator"
+    description: "Poetic, idealistic, harmonious"
+    keywords: [values, authentic, empathy, growth]
+  ENFJ:
+    nickname: "The Protagonist"
+    description: "Charismatic, empathetic, leader"
+    keywords: [inspire, lead, harmony, growth]
+  ENFP:
+    nickname: "The Campaigner"
+    description: "Spontaneous, enthusiastic, people-focused"
+    keywords: [explore, enthusiasm, connection, possibility]
+  ISTJ:
+    nickname: "The Logistician"
+    description: "Responsible, reliable, organized"
+    keywords: [duty, organize, responsible, tradition]
+  ISFJ:
+    nickname: "The Defender"
+    description: "Supportive, protective, dedicated"
+    keywords: [support, protect, loyalty, service]
+  ESTJ:
+    nickname: "The Executive"
+    description: "Efficient, organized, traditional"
+    keywords: [organize, manage, rules, efficiency]
+  ESFJ:
+    nickname: "The Consul"
+    description: "Supportive, social, tradition-minded"
+    keywords: [support, harmony, social, tradition]
+  ISTP:
+    nickname: "The Virtuoso"
+    description: "Practical, independent, observant"
+    keywords: [practical, analyze, independence, action]
+  ISFP:
+    nickname: "The Adventurer"
+    description: "Sensitive, artistic, adaptable"
+    keywords: [beauty, action, experience, sensitivity]
+  ESTP:
+    nickname: "The Entrepreneur"
+    description: "Pragmatic, energetic, action-oriented"
+    keywords: [action, experience, pragmatic, energy]
+  ESFP:
+    nickname: "The Entertainer"
+    description: "Spontaneous, social, enthusiastic"
+    keywords: [fun, experience, social, adventure]
+
+# Scoring
+scoring:
+  method: "dimension_matching"
+  per_dimension: 50  # Questions/patterns per dimension

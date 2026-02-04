@@ -1,0 +1,13 @@
+{
+  "gravacao": "2026-02-03_16_23_58.mp3",
+  "model": "mistral:latest",
+  "gravacao_index": 2,
+  "model_index": 1,
+  "transcript_length_chars": 203,
+  "prompt_prefix": "Analyze this audio transcript for behavioral insights using DISC profile framework:",
+  "success": true,
+  "output": "{\n  \"communication_style\": {\n    \"D\": 60,\n    \"I\": 35,\n    \"S\": 5,\n    \"C\": 100\n  },\n  \"key_behaviors\": [\n    \"Direct and concise speech\",\n    \"Strong use of data and facts\",\n    \"Little emotion or warmth in communication\"\n  ],\n  \"confidence_level\": 95,\n  \"summary\": \"The speaker exhibits a predominantly Dominance (D) style, demonstrating direct, concise speech and strong reliance on data. Emotional connection and warmth are minimal, while analytical clarity is high.\"\n}",
+  "error": null,
+  "response_time_seconds": 6.298943996429443,
+  "return_code": 0
+}

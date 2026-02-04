@@ -1,0 +1,98 @@
+{
+  "session": {
+    "start_time": "2026-02-03T19:44:50.991630",
+    "total_tests": 6,
+    "successful_tests": 6,
+    "failed_tests": 0,
+    "models_tested": 3,
+    "end_time": "2026-02-03T19:44:50.991638"
+  },
+  "by_model": {
+    "dolphin-mixtral:latest": {
+      "model": "dolphin-mixtral:latest",
+      "tests_count": 2,
+      "successful_tests": 2,
+      "failed_tests": 0,
+      "response_times": {
+        "min": 16.84948420524597,
+        "max": 37.83892011642456,
+        "mean": 27.344202160835266,
+        "median": 27.344202160835266,
+        "stdev": 14.841772466074822,
+        "all": [
+          16.84948420524597,
+          37.83892011642456
+        ]
+      },
+      "throughput": {
+        "tests_per_hour": 131.65,
+        "avg_time_per_test": 27.344202160835266
+      },
+      "consistency": {
+        "coefficient_of_variation": 54.28,
+        "range": 20.98943591117859
+      }
+    },
+    "llama2:70b-chat-q4_K_M": {
+      "model": "llama2:70b-chat-q4_K_M",
+      "tests_count": 2,
+      "successful_tests": 2,
+      "failed_tests": 0,
+      "response_times": {
+        "min": 89.45,
+        "max": 95.23,
+        "mean": 92.34,
+        "median": 92.34,
+        "stdev": 4.087077195258246,
+        "all": [
+          95.23,
+          89.45
+        ]
+      },
+      "throughput": {
+        "tests_per_hour": 38.99,
+        "avg_time_per_test": 92.34
+      },
+      "consistency": {
+        "coefficient_of_variation": 4.43,
+        "range": 5.780000000000001
+      }
+    },
+    "mistral:latest": {
+      "model": "mistral:latest",
+      "tests_count": 2,
+      "successful_tests": 2,
+      "failed_tests": 0,
+      "response_times": {
+        "min": 2.806180000305176,
+        "max": 6.298943996429443,
+        "mean": 4.55256199836731,
+        "median": 4.55256199836731,
+        "stdev": 2.469757106743694,
+        "all": [
+          6.298943996429443,
+          2.806180000305176
+        ]
+      },
+      "throughput": {
+        "tests_per_hour": 790.76,
+        "avg_time_per_test": 4.55256199836731
+      },
+      "consistency": {
+        "coefficient_of_variation": 54.25,
+        "range": 3.4927639961242676
+      }
+    }
+  },
+  "comparison": {
+    "response_time": {
+      "by_model": {
+        "dolphin-mixtral:latest": 27.344202160835266,
+        "llama2:70b-chat-q4_K_M": 92.34,
+        "mistral:latest": 4.55256199836731
+      },
+      "fastest": "mistral:latest",
+      "slowest": "llama2:70b-chat-q4_K_M"
+    }
+  }
+}

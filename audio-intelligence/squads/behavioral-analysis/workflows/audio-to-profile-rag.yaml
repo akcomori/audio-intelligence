@@ -1,0 +1,535 @@
+workflow:
+  id: audio-to-profile-rag
+  name: Audio to Profile with RAG Context
+  title: Complete Audio Behavioral Analysis Workflow
+  version: "1.0.0"
+
+  metadata:
+    squad: behavioral-analysis
+    type: orchestration
+    status: active
+    created: "2026-02-03"
+    updated: "2026-02-03"
+    author: Audio Intelligence Team
+
+  description: |
+    End-to-end workflow that transforms audio files into comprehensive behavioral profiles
+    with RAG (Retrieval-Augmented Generation) context. Orchestrates transcription, behavioral
+    analysis across multiple frameworks, insight generation, and profile storage.
+
+  triggers:
+    - type: manual
+      name: user-trigger
+      description: Manually initiated by user
+
+    - type: scheduled
+      name: daily-analysis
+      schedule: "0 2 * * *"  # 2 AM daily
+      description: Daily scheduled analysis
+
+    - type: event
+      name: audio-uploaded
+      event: file.uploaded
+      filter: "*.{mp3,wav,m4a}"
+      description: Auto-trigger on audio upload
+
+  inputs:
+    person_id:
+      type: string
+      description: Person identifier
+      required: true
+
+    audio_file:
+      type: string
+      description: Path to audio file or transcript object
+      required: true
+
+    person_name:
+      type: string
+      description: Human-readable person name
+      required: false
+
+    framework:
+      type: enum
+      enum: [disc, mbti, enneagram, all]
+      default: all
+      description: Analysis framework
+
+    session_tags:
+      type: array
+      description: Tags for categorizing session
+      default: []
+
+  outputs:
+    profile_id:
+      type: string
+      description: Updated person profile ID
+
+    analysis_results:
+      type: object
+      description: Complete analysis results
+
+    insights_document:
+      type: object
+      description: Generated insights
+
+    session_record:
+      type: object
+      description: Session metadata and results
+
+    export_paths:
+      type: object
+      description: Paths to exported files
+
+  execution:
+    mode: sequential
+    retry_strategy: exponential-backoff
+    max_retries: 2
+    timeout: 3600  # seconds
+    timeout_behavior: fail-safe
+
+  steps:
+    - id: step-01-validate-input
+      name: Validate Input & Initialize
+      type: validation
+      description: Validate person_id, audio file, and initialize session
+
+      input:
+        person_id: "{{ workflow.person_id }}"
+        audio_file: "{{ workflow.audio_file }}"
+        person_name: "{{ workflow.person_name }}"
+
+      tasks:
+        - validate-person-exists
+        - validate-audio-file
+        - initialize-session
+        - create-session-record
+
+      error_handling: fail-on-error
+      timeout: 30
+
+      on_success:
+        - step-02-load-profile
+
+      on_failure:
+        - step-99-cleanup-error
+
+      outputs:
+        session_id: "{{ .session_id }}"
+        person_exists: "{{ .person_exists }}"
+        audio_valid: "{{ .audio_valid }}"
+
+    - id: step-02-load-profile
+      name: Load Person Profile
+      type: data-retrieval
+      description: Load existing person profile or create new one
+
+      input:
+        person_id: "{{ workflow.person_id }}"
+        person_name: "{{ workflow.person_name }}"
+
+      tasks:
+        - load-or-create-profile
+        - load-historical-analyses
+        - calculate-baseline
+
+      conditional: "{{ steps.step-01-validate-input.person_exists }}"
+      timeout: 60
+
+      on_success:
+        - step-03-transcribe-audio
+
+      on_failure:
+        - step-99-cleanup-error
+
+      outputs:
+        profile: "{{ .profile }}"
+        history: "{{ .history }}"
+        baseline: "{{ .baseline }}"
+
+    - id: step-03-transcribe-audio
+      name: Transcribe Audio
+      type: processing
+      description: Transcribe audio file using Whisper
+
+      input:
+        audio_file: "{{ workflow.audio_file }}"
+        language: auto
+        model: base
+
+      tasks:
+        - transcribe-with-whisper
+        - validate-transcription
+        - extract-speakers
+
+      parallel_frames:
+        - extract-audio-features
+        - detect-language
+
+      timeout: 600
+
+      on_success:
+        - step-04-retrieve-rag-context
+
+      on_failure:
+        - step-04-retrieve-rag-context
+
+      outputs:
+        transcript: "{{ .transcript }}"
+        confidence: "{{ .confidence }}"
+        speakers: "{{ .speakers }}"
+        language: "{{ .language }}"
+        audio_features: "{{ .audio_features }}"
+
+    - id: step-04-retrieve-rag-context
+      name: Retrieve RAG Context
+      type: data-retrieval
+      description: Retrieve similar historical analyses for context augmentation
+
+      input:
+        person_id: "{{ workflow.person_id }}"
+        transcript: "{{ steps.step-03-transcribe-audio.transcript }}"
+        top_k: 5
+        min_similarity: 0.5
+
+      tasks:
+        - query-vector-store
+        - rank-contexts
+        - prepare-context-window
+
+      timeout: 60
+
+      on_success:
+        - step-05-analyze-with-rag
+
+      on_failure:
+        - step-05-analyze-with-rag
+
+      outputs:
+        contexts: "{{ .contexts }}"
+        context_similarity: "{{ .context_similarity }}"
+        context_summary: "{{ .context_summary }}"
+
+    - id: step-05-analyze-with-rag
+      name: Behavioral Analysis with RAG
+      type: analysis
+      description: Execute behavioral analysis using Mistral 7B with RAG context
+
+      input:
+        person_id: "{{ workflow.person_id }}"
+        transcript: "{{ steps.step-03-transcribe-audio.transcript }}"
+        rag_context: "{{ steps.step-04-retrieve-rag-context.contexts }}"
+        framework: "{{ workflow.framework }}"
+        baseline: "{{ steps.step-02-load-profile.baseline }}"
+
+      tasks:
+        - analyze-with-rag
+
+      task_config:
+        agent: behavioral-analyzer
+        model: mistral-7b
+        temperature: 0.3
+
+      parallel_frames:
+        - extract-communication-style
+        - analyze-sentiment
+
+      timeout: 300
+
+      on_success:
+        - step-06-generate-insights
+
+      on_failure:
+        - step-07-save-analysis-partial
+
+      outputs:
+        analysis: "{{ .analysis }}"
+        confidence_scores: "{{ .confidence_scores }}"
+        disc_profile: "{{ .disc_profile }}"
+        mbti_profile: "{{ .mbti_profile }}"
+        enneagram_profile: "{{ .enneagram_profile }}"
+        communication_style: "{{ .communication_style }}"
+
+    - id: step-06-generate-insights
+      name: Generate Behavioral Insights
+      type: synthesis
+      description: Create insights from analysis results
+
+      input:
+        person_id: "{{ workflow.person_id }}"
+        analysis_results: "{{ steps.step-05-analyze-with-rag.analysis }}"
+        history: "{{ steps.step-02-load-profile.history }}"
+        depth_level: intermediate
+
+      tasks:
+        - generate-insights
+
+      task_config:
+        include_recommendations: true
+        include_trends: true
+        frameworks: ["disc", "mbti", "enneagram"]
+
+      timeout: 120
+
+      on_success:
+        - step-07-save-analysis
+
+      on_failure:
+        - step-07-save-analysis-partial
+
+      outputs:
+        insights_document: "{{ .insights_document }}"
+        recommendations: "{{ .recommendations }}"
+        patterns: "{{ .patterns }}"
+
+    - id: step-07-save-analysis
+      name: Update Person Profile
+      type: data-mutation
+      description: Save analysis results to person's profile
+
+      input:
+        person_id: "{{ workflow.person_id }}"
+        analysis: "{{ steps.step-05-analyze-with-rag.analysis }}"
+        insights: "{{ steps.step-06-generate-insights.insights_document }}"
+        session_id: "{{ steps.step-01-validate-input.session_id }}"
+
+      tasks:
+        - update-profile
+        - store-analysis
+        - update-historical-trends
+
+      timeout: 60
+
+      on_success:
+        - step-08-store-session-record
+
+      on_failure:
+        - step-07-save-analysis-partial
+
+      outputs:
+        profile_id: "{{ .profile_id }}"
+        version: "{{ .version }}"
+        last_modified: "{{ .last_modified }}"
+
+    - id: step-07-save-analysis-partial
+      name: Save Partial Analysis
+      type: data-mutation
+      description: Save whatever analysis is available (graceful degradation)
+
+      input:
+        person_id: "{{ workflow.person_id }}"
+        analysis: "{{ steps.step-05-analyze-with-rag.analysis }}"
+        partial: true
+
+      tasks:
+        - store-partial-analysis
+
+      timeout: 30
+
+      on_success:
+        - step-08-store-session-record
+
+    - id: step-08-store-session-record
+      name: Store Session Record
+      type: data-mutation
+      description: Store complete session metadata and results
+
+      input:
+        session_id: "{{ steps.step-01-validate-input.session_id }}"
+        person_id: "{{ workflow.person_id }}"
+        timestamp: "{{ now() }}"
+        analysis: "{{ steps.step-05-analyze-with-rag.analysis }}"
+        insights: "{{ steps.step-06-generate-insights.insights_document }}"
+        transcript: "{{ steps.step-03-transcribe-audio.transcript }}"
+        tags: "{{ workflow.session_tags }}"
+
+      tasks:
+        - create-session-record
+        - index-for-rag
+        - log-metrics
+
+      parallel_frames:
+        - backup-session-data
+
+      timeout: 60
+
+      on_success:
+        - step-09-export-results
+
+    - id: step-09-export-results
+      name: Export Results
+      type: output-generation
+      description: Generate exportable outputs (JSON, Markdown, PDF)
+
+      input:
+        person_id: "{{ workflow.person_id }}"
+        analysis: "{{ steps.step-05-analyze-with-rag.analysis }}"
+        insights: "{{ steps.step-06-generate-insights.insights_document }}"
+
+      tasks:
+        - export-as-json
+        - export-as-markdown
+        - export-as-pdf
+
+      parallel_frames:
+        - generate-charts
+        - create-dashboard-snapshot
+
+      timeout: 120
+
+      on_success:
+        - step-99-complete
+
+      on_failure:
+        - step-99-complete-warning
+
+    - id: step-99-complete
+      name: Workflow Complete
+      type: completion
+      description: Successful workflow completion
+
+      actions:
+        - log-completion
+        - emit-success-event
+        - notify-user
+
+      outputs:
+        status: success
+        profile_id: "{{ steps.step-07-save-analysis.profile_id }}"
+        session_id: "{{ steps.step-01-validate-input.session_id }}"
+        export_paths: "{{ steps.step-09-export-results.export_paths }}"
+
+    - id: step-99-complete-warning
+      name: Workflow Complete with Warnings
+      type: completion
+      description: Workflow completed with non-critical issues
+
+      actions:
+        - log-completion-with-warnings
+        - emit-warning-event
+        - notify-user
+
+      outputs:
+        status: completed-with-warnings
+        warnings: "{{ .warnings }}"
+        profile_id: "{{ steps.step-07-save-analysis.profile_id }}"
+
+    - id: step-99-cleanup-error
+      name: Error Cleanup
+      type: error-handling
+      description: Clean up on workflow error
+
+      actions:
+        - log-error
+        - cleanup-temporary-files
+        - emit-error-event
+        - notify-admin
+
+      outputs:
+        status: failed
+        error_code: "{{ .error_code }}"
+        error_message: "{{ .error_message }}"
+
+  concurrency:
+    parallel_steps:
+      - step-03-transcribe-audio:
+          - extract-audio-features
+          - detect-language
+
+      - step-05-analyze-with-rag:
+          - extract-communication-style
+          - analyze-sentiment
+
+  error_handling:
+    strategy: fail-safe
+    fallback_enabled: true
+
+    error_mappings:
+      - error_code: AUDIO_INVALID
+        fallback_step: step-07-save-analysis-partial
+        retry: false
+
+      - error_code: TRANSCRIPTION_FAILED
+        fallback_step: step-04-retrieve-rag-context
+        retry: true
+        max_retries: 2
+
+      - error_code: ANALYSIS_FAILED
+        fallback_step: step-07-save-analysis-partial
+        retry: true
+        max_retries: 1
+
+      - error_code: PROFILE_UPDATE_FAILED
+        fallback_step: step-08-store-session-record
+        retry: true
+        max_retries: 3
+
+  notifications:
+    on_completion:
+      - type: log
+        level: info
+      - type: email
+        recipients: ["{{ workflow.person_id }}@example.com"]
+        template: completion-summary
+
+    on_failure:
+      - type: log
+        level: error
+      - type: email
+        recipients: ["admin@example.com"]
+        template: error-summary
+
+  metrics:
+    track:
+      - workflow_duration
+      - step_durations
+      - model_latency
+      - rag_retrieval_time
+      - confidence_scores
+      - error_rate
+      - rag_context_usage
+
+    retention: 90  # days
+    aggregation_interval: 3600  # seconds
+
+  monitoring:
+    health_checks:
+      - check_model_availability
+      - check_storage_availability
+      - check_vector_store_health
+
+    alerts:
+      - condition: workflow_duration > 3600
+        severity: warning
+        action: notify-admin
+
+      - condition: confidence_score < 0.6
+        severity: info
+        action: log-warning
+
+      - condition: rag_retrieval_failed
+        severity: warning
+        action: log-and-continue
+
+  state_management:
+    state_store: redis
+    ttl: 86400  # 24 hours
+    checkpoint_enabled: true
+    checkpoint_interval: 5  # steps
+    resume_enabled: true
+
+  documentation:
+    readme: ../docs/WORKFLOW-README.md
+    api_docs: ../docs/WORKFLOW-API.md
+    examples: ../docs/WORKFLOW-EXAMPLES.md
+    troubleshooting: ../docs/WORKFLOW-TROUBLESHOOTING.md
+
+  version_history:
+    - version: "1.0.0"
+      date: "2026-02-03"
+      changes:
+        - "Initial release with full RAG integration"
+        - "Multi-framework behavioral analysis"
+        - "Parallel processing for performance"
+        - "Comprehensive error handling"
+        - "Metrics and monitoring"

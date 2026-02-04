@@ -1,0 +1,200 @@
+# Analyzer Configuration - Mistral 7B Integration
+# This configuration is used by analyzer-mistral.py for behavioral analysis
+
+version: "1.0"
+created: "2026-02-03"
+description: "Configuration for Mistral 7B behavioral analysis"
+
+# ============================================================================
+# OLLAMA MODEL CONFIGURATION
+# ============================================================================
+
+model:
+  # Model identification
+  name: "Mistral 7B"
+  provider: "Ollama"
+  model_id: "mistral:latest"
+
+  # Model capabilities
+  context_window: 4096          # Context window size
+  max_tokens: 2048              # Maximum output tokens
+
+  # Generation parameters
+  parameters:
+    temperature: 0.3            # Lower for consistency
+    top_p: 0.8                  # Nucleus sampling
+    top_k: 40                   # Top-k sampling
+    frequency_penalty: 0.1      # Reduce repetition
+    presence_penalty: 0.0       # No presence penalty
+
+# ============================================================================
+# ANALYSIS CONFIGURATION
+# ============================================================================
+
+analysis:
+  # Frameworks to analyze
+  frameworks:
+    - "DISC"
+    - "MBTI"
+    - "ENNEAGRAM"
+
+  # Minimum analysis length (words)
+  min_transcript_length: 20
+
+  # Language detection
+  language_detection: true
+  supported_languages:
+    - "en"  # English
+    - "pt"  # Portuguese
+
+# ============================================================================
+# OUTPUT CONFIGURATION
+# ============================================================================
+
+output:
+  # Format
+  format: "json"
+  pretty_print: true
+
+  # Content to include
+  include:
+    disc_analysis: true
+    mbti_analysis: true
+    enneagram_analysis: true
+    communication_patterns: true
+    metadata: true
+    evidence_quotes: true
+
+  # Validation
+  validate_schema: true
+  min_confidence: 0.3  # Minimum confidence to include result
+
+# ============================================================================
+# ERROR HANDLING
+# ============================================================================
+
+error_handling:
+  # Retry configuration
+  max_retries: 3
+  retry_backoff: 2              # Exponential backoff
+
+  # Timeouts
+  api_timeout: 30               # API call timeout in seconds
+  analysis_timeout: 60          # Total analysis timeout
+
+  # Fallback behavior
+  fallback_on_error: true       # Use default analysis on error
+  log_errors: true
+
+# ============================================================================
+# DEPLOYMENT
+# ============================================================================
+
+deployment:
+  # Environment
+  environment: "production"
+
+  # API configuration
+  api:
+    base_url: "http://localhost:11434"
+    model_endpoint: "/api/generate"
+    timeout: 30
+    retries: 3
+
+  # Optional: Database storage
+  storage:
+    enabled: false
+    type: "json_file"           # json_file, mongodb, postgresql
+    path: "../data/analyses/"
+
+# ============================================================================
+# LOGGING CONFIGURATION
+# ============================================================================
+
+logging:
+  # Log level
+  level: "INFO"                 # DEBUG, INFO, WARNING, ERROR
+
+  # Format
+  format: "standard"            # standard, json
+
+  # Output destinations
+  outputs:
+    - "console"
+    - "file"
+
+  # File logging
+  file:
+    enabled: true
+    path: "../logs/analyzer.log"
+    max_size_mb: 10
+    backup_count: 5
+
+# ============================================================================
+# PERFORMANCE SETTINGS
+# ============================================================================
+
+performance:
+  # Caching
+  cache:
+    enabled: true
+    ttl_seconds: 3600
+
+  # Batch processing
+  batch:
+    enabled: true
+    max_batch_size: 5
+
+  # Resource limits
+  resources:
+    max_memory_mb: 2048
+    max_workers: 2
+    gpu_enabled: false
+
+# ============================================================================
+# QUALITY ASSURANCE
+# ============================================================================
+
+quality:
+  # Validation
+  validation:
+    schema_validation: true
+    score_range_check: true     # Validate DISC 0-100, etc.
+    confidence_check: true      # Validate 0.0-1.0 confidence
+
+  # Quality checks
+  checks:
+    evidence_grounding: true
+    consistency_check: true
+    type_validation: true
+
+  # Thresholds
+  thresholds:
+    min_evidence_strength: 0.5
+    min_consistency: 0.7
+    confidence_reduction_on_conflict: 0.1
+
+# ============================================================================
+# FRAMEWORK-SPECIFIC SETTINGS
+# ============================================================================
+
+frameworks:
+
+  disc:
+    enabled: true
+    min_confidence: 0.65
+    include_blends: true
+    blend_threshold: 15         # If scores within 15, consider blend
+
+  mbti:
+    enabled: true
+    min_confidence: 0.65
+    include_dimensions: true    # Include preference scores
+
+  enneagram:
+    enabled: true
+    min_confidence: 0.60
+    include_wings: true         # Include wing variants
+    include_stress_growth: true # Include stress/growth types
+
+# End of configuration

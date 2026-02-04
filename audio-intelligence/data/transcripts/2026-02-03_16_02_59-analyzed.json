@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-02-03T16:21:21.048825",
+  "source": "/Users/macarturomori/projetos-a/audio-intelligence/data/transcripts/2026-02-03_16_02_59.json",
+  "metrics": {
+    "word_count": 208,
+    "language": "pt",
+    "sentiment": 0.0
+  },
+  "disc": {
+    "dominance": 23,
+    "influence": 30,
+    "steadiness": 18,
+    "conscientiousness": 27,
+    "primary_style": "I"
+  },
+  "mbti_estimate": "ESFP",
+  "summary": "Falou 208 palavras em português com sentimento 0.0"
+}

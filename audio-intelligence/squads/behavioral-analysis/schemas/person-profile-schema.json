@@ -1,0 +1,407 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Person Behavioral Profile",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "firstSeen",
+    "lastUpdated"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier (slug format: john-doe)",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string",
+      "description": "Person's full name",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "role": {
+      "type": "string",
+      "description": "Role or relationship context",
+      "enum": [
+        "colleague",
+        "client",
+        "manager",
+        "friend",
+        "family",
+        "mentor",
+        "partner",
+        "other"
+      ]
+    },
+    "firstSeen": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of first interaction"
+    },
+    "lastUpdated": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of last profile update"
+    },
+    "sessionCount": {
+      "type": "integer",
+      "description": "Total number of sessions analyzed",
+      "minimum": 0
+    },
+    "totalDuration": {
+      "type": "number",
+      "description": "Total audio duration in seconds",
+      "minimum": 0
+    },
+    "disc": {
+      "type": "object",
+      "description": "DISC behavioral profile",
+      "required": [
+        "dominance",
+        "influence",
+        "steadiness",
+        "conscientiousness"
+      ],
+      "properties": {
+        "dominance": {
+          "type": "number",
+          "description": "Dominance score (0-100)",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "influence": {
+          "type": "number",
+          "description": "Influence score (0-100)",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "steadiness": {
+          "type": "number",
+          "description": "Steadiness score (0-100)",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "conscientiousness": {
+          "type": "number",
+          "description": "Conscientiousness score (0-100)",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "primaryStyle": {
+          "type": "string",
+          "description": "Primary DISC style",
+          "enum": [
+            "D",
+            "I",
+            "S",
+            "C"
+          ]
+        },
+        "confidence": {
+          "type": "number",
+          "description": "Confidence in DISC assessment (0-1)",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "mbti": {
+      "type": "object",
+      "description": "Myers-Briggs Type Indicator profile",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "MBTI type (16 possibilities)",
+          "pattern": "^[EI][NS][TF][JP]$"
+        },
+        "confidence": {
+          "type": "number",
+          "description": "Confidence in type assessment (0-1)",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "dimensions": {
+          "type": "object",
+          "description": "Score on each dimension (-100 to +100)",
+          "properties": {
+            "EI": {
+              "type": "number",
+              "description": "-100 (Introversion) to +100 (Extroversion)",
+              "minimum": -100,
+              "maximum": 100
+            },
+            "NS": {
+              "type": "number",
+              "description": "-100 (Sensing) to +100 (iNtuition)",
+              "minimum": -100,
+              "maximum": 100
+            },
+            "TF": {
+              "type": "number",
+              "description": "-100 (Feeling) to +100 (Thinking)",
+              "minimum": -100,
+              "maximum": 100
+            },
+            "JP": {
+              "type": "number",
+              "description": "-100 (Perception) to +100 (Judging)",
+              "minimum": -100,
+              "maximum": 100
+            }
+          }
+        }
+      }
+    },
+    "enneagram": {
+      "type": "object",
+      "description": "Enneagram personality type",
+      "properties": {
+        "primaryType": {
+          "type": "integer",
+          "description": "Primary enneagram type (1-9)",
+          "minimum": 1,
+          "maximum": 9
+        },
+        "wing": {
+          "type": "string",
+          "description": "Enneagram wing (e.g., 8w7)",
+          "pattern": "^[1-9]w[1-9]$"
+        },
+        "confidence": {
+          "type": "number",
+          "description": "Confidence in assessment (0-1)",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "emotionalPatterns": {
+      "type": "object",
+      "description": "Emotional state and patterns",
+      "properties": {
+        "dominantEmotions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Most common emotions detected"
+        },
+        "averageSentiment": {
+          "type": "number",
+          "description": "Average sentiment score (-1 to +1)",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "emotionalVariability": {
+          "type": "number",
+          "description": "Emotional stability score (0-1, higher=more stable)",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "stressIndicators": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Detected stress indicators"
+        }
+      }
+    },
+    "cognitiveStyle": {
+      "type": "object",
+      "description": "Cognitive processing style",
+      "properties": {
+        "abstractVsConcrete": {
+          "type": "number",
+          "description": "-100 (Concrete) to +100 (Abstract)",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "analyticalVsIntuitive": {
+          "type": "number",
+          "description": "-100 (Intuitive) to +100 (Analytical)",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "verbalVsVisual": {
+          "type": "number",
+          "description": "-100 (Visual) to +100 (Verbal)",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "linearVsNonlinear": {
+          "type": "number",
+          "description": "-100 (Non-linear) to +100 (Linear)",
+          "minimum": -100,
+          "maximum": 100
+        }
+      }
+    },
+    "communicationStyle": {
+      "type": "object",
+      "description": "Communication patterns and preferences",
+      "properties": {
+        "directness": {
+          "type": "number",
+          "description": "Communication directness (0-100)",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "formality": {
+          "type": "number",
+          "description": "Formality preference (0-100)",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "detailOrientation": {
+          "type": "number",
+          "description": "Detail-focused vs big-picture (0-100)",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "emotionalExpression": {
+          "type": "number",
+          "description": "Emotional expression level (0-100)",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "preferredTopics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Topics most engaged with"
+        },
+        "preferredChannels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "voice",
+              "text",
+              "email",
+              "video",
+              "in-person",
+              "async"
+            ]
+          },
+          "description": "Preferred communication channels"
+        }
+      }
+    },
+    "relationshipInsights": {
+      "type": "object",
+      "description": "Actionable insights for relationship building",
+      "properties": {
+        "howToCommunicate": {
+          "type": "string",
+          "description": "Recommendations for effective communication"
+        },
+        "howToConnect": {
+          "type": "string",
+          "description": "Ways to build rapport and connection"
+        },
+        "howToDeepen": {
+          "type": "string",
+          "description": "Strategies to deepen relationship"
+        },
+        "motivations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Core motivations and values"
+        },
+        "stressors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Known stressors and triggers"
+        },
+        "strengths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Key strengths and talents"
+        },
+        "developmentAreas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Areas for potential growth"
+        }
+      }
+    },
+    "history": {
+      "type": "array",
+      "description": "Longitudinal history of sessions and updates",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "sessionId": {
+            "type": "string"
+          },
+          "duration": {
+            "type": "number",
+            "description": "Session duration in seconds"
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sentiment": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "keyQuotes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Internal metadata",
+      "properties": {
+        "dataQuality": {
+          "type": "number",
+          "description": "Data quality score (0-1)",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "lastValidated": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "manualEdits": {
+          "type": "integer",
+          "description": "Number of manual corrections"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

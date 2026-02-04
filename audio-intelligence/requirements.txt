@@ -1,0 +1,15 @@
+openai-whisper==20231117
+pyannote-audio==3.1.1
+pydub==0.25.1
+webrtcvad==2.0.10
+torch>=2.0.0,<3.0.0
+scipy>=1.8.0
+numpy>=1.23.0
+
+# Mistral 7B Integration (via Ollama)
+requests>=2.28.0
+pyyaml>=6.0
+langchain>=0.0.200  # For future RAG integration
+
+# Optional: For enhanced features
+python-dotenv>=0.21.0

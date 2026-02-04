@@ -1,0 +1,20 @@
+id: voc
+name: Você
+created: 2026-02-03_16:28:40
+lastUpdated: 2026-02-03_16:28:40
+sessionCount:        0
+disc:
+  dominance: 25
+  influence: 30
+  steadiness: 18
+  conscientiousness: 27
+  primaryStyle: I
+mbti: ESFP
+enneagram: 7
+relationshipInsights:
+  howToCommunicate: "Seja direto e prático. Mostre entusiasmo pela ideia."
+  howToConnect: "Discuta projetos e soluções inovadoras."
+  motivations:
+    - "Desenvolvimento de soluções"
+    - "Inovação e criatividade"
+    - "Impacto em negócios"

@@ -1,0 +1,30 @@
+[2026-02-03 18:34:22] ================================================================================
+[2026-02-03 18:34:22] PHASE 4-5: TRANSCRIPTION & LLM ANALYSIS (Using Ollama API)
+[2026-02-03 18:34:22] ================================================================================
+[2026-02-03 18:34:22] Available gravações: 2
+[2026-02-03 18:34:22] Models to test: 2
+[2026-02-03 18:34:22] Total tests: 4
+[2026-02-03 18:34:22] Ollama API: http://localhost:11434/api/generate
+[2026-02-03 18:34:22] 
+[2026-02-03 18:34:22] 
+Processing gravação 1/2: 2026-02-03_16_02_59.mp3
+[2026-02-03 18:34:22]   Transcribed to: 2026-02-03_16_02_59_transcript.json
+[2026-02-03 18:34:22]   Testing model 1/2: mistral:latest
+[2026-02-03 18:34:22]     Calling Ollama API for mistral:latest...
+[2026-02-03 18:34:25]     Result: SUCCESS (Time: 2.81s)
+[2026-02-03 18:34:25]   Testing model 2/2: dolphin-mixtral:latest
+[2026-02-03 18:34:25]     Calling Ollama API for dolphin-mixtral:latest...
+[2026-02-03 18:35:03]     Result: SUCCESS (Time: 37.84s)
+[2026-02-03 18:35:03] 
+Processing gravação 2/2: 2026-02-03_16_23_58.mp3
+[2026-02-03 18:35:03]   Transcribed to: 2026-02-03_16_23_58_transcript.json
+[2026-02-03 18:35:03]   Testing model 1/2: mistral:latest
+[2026-02-03 18:35:03]     Calling Ollama API for mistral:latest...
+[2026-02-03 18:35:09]     Result: SUCCESS (Time: 6.30s)
+[2026-02-03 18:35:09]   Testing model 2/2: dolphin-mixtral:latest
+[2026-02-03 18:35:09]     Calling Ollama API for dolphin-mixtral:latest...
+[2026-02-03 18:35:26]     Result: SUCCESS (Time: 16.85s)
+[2026-02-03 18:35:26] 
+[2026-02-03 18:35:26] ================================================================================
+[2026-02-03 18:35:26] All tests completed. Results saved to: /Users/macarturomori/projetos-a/audio-intelligence/tests/llm-comparison/metrics.json
+[2026-02-03 18:35:26] ================================================================================

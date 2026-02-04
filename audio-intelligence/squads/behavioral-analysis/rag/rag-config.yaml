@@ -1,0 +1,85 @@
+# RAG System Configuration
+# Retrieval Augmented Generation for Behavioral Analysis
+
+# Embedding Configuration
+embedding:
+  # HuggingFace model for semantic embeddings
+  # all-MiniLM-L6-v2: Fast, lightweight, multi-language (80 MB)
+  model: "sentence-transformers/all-MiniLM-L6-v2"
+
+  # Embedding dimension (fixed for selected model)
+  dimension: 384
+
+  # Batch size for efficient processing
+  batch_size: 32
+
+  # Device: "cpu", "cuda" (GPU), "mps" (Apple Silicon), auto-detect if null
+  device: "cpu"
+
+# Text Chunking Configuration
+chunking:
+  # Target characters per chunk
+  chunk_size: 300
+
+  # Overlap between chunks (context preservation)
+  overlap: 100
+
+  # Sentence-aware chunking (don't break sentences)
+  sentence_aware: true
+
+# Retrieval Configuration
+retrieval:
+  # Number of top results to retrieve
+  k: 5
+
+  # Minimum similarity score (0-1)
+  # Lower = more lenient, includes less relevant results
+  similarity_threshold: 0.5
+
+  # Weight for recent documents (0-1)
+  # Higher = recent documents weighted more
+  recency_weight: 0.3
+
+# Storage Configuration
+storage:
+  # Directory for persisting vector indices
+  path: "data/vector-stores/"
+
+  # Index format: "faiss" (recommended)
+  format: "faiss"
+
+  # Persist to disk automatically
+  persist: true
+
+# Performance Tuning
+performance:
+  # Cache embeddings in memory
+  cache_embeddings: true
+
+  # Batch process embeddings
+  batch_process: true
+
+  # Maximum memory for cache (MB)
+  max_memory_mb: 2048
+
+# Logging Configuration
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR
+  level: "INFO"
+
+  # Log file path (leave empty for console only)
+  file: "logs/rag.log"
+
+# Feature Flags
+features:
+  # Enable GPU if available
+  enable_gpu: true
+
+  # Enable caching
+  enable_cache: true
+
+  # Enable persistence
+  enable_persistence: true
+
+  # Enable temporal filtering
+  enable_temporal_filtering: true

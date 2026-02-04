@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-02-03T16:28:45.071513",
+  "source": "./data/transcripts/2026-02-03_16_23_58.json",
+  "metrics": {
+    "word_count": 356,
+    "language": "pt",
+    "sentiment": 0.3
+  },
+  "disc": {
+    "dominance": 22,
+    "influence": 29,
+    "steadiness": 20,
+    "conscientiousness": 27,
+    "primary_style": "I"
+  },
+  "mbti_estimate": "ESFP",
+  "summary": "Falou 356 palavras em português com sentimento 0.3"
+}

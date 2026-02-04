@@ -1,0 +1,599 @@
+# Prompt Configuration for Audio Intelligence Behavioral Analysis
+# Version: 1.0
+# Last Updated: 2026-02-03
+
+# ============================================================================
+# SYSTEM CONFIGURATION
+# ============================================================================
+
+system:
+  version: "1.0"
+  created: "2026-02-03"
+  last_updated: "2026-02-03"
+  maintainer: "Audio Intelligence Team"
+  status: "production"
+
+# ============================================================================
+# MODEL CONFIGURATION
+# ============================================================================
+
+model:
+  name: "Mistral 7B"
+  provider: "Ollama"
+  model_id: "mistral:latest"
+  context_window: 4096
+  max_tokens: 2048
+
+  # Model parameters for behavioral analysis
+  parameters:
+    temperature: 0.3          # Lower = more consistent, less hallucination
+    top_p: 0.8                # Nucleus sampling for diversity
+    top_k: 40                 # Top-k sampling
+    frequency_penalty: 0.1    # Reduce repetition
+    presence_penalty: 0.0     # No presence penalty
+
+  # Token budget allocation
+  token_budget:
+    system_prompt: 800        # System instructions
+    framework_instructions: 1200  # DISC/MBTI/Enneagram details
+    transcription: 1500       # Audio transcription content
+    rag_context: 400          # Retrieved patterns and examples
+    response_buffer: 100      # Buffer for response generation
+    total: 4000
+
+# ============================================================================
+# PROMPT FILES
+# ============================================================================
+
+prompts:
+  system:
+    file: "system-prompt.md"
+    version: "1.0"
+    tokens: 800
+    description: "Main system instructions for behavioral analysis"
+    framework: "all"
+
+  disc:
+    file: "disc-analyzer-prompt.md"
+    version: "1.0"
+    tokens: 1200
+    description: "DISC behavioral analysis prompt"
+    framework: "disc"
+
+  mbti:
+    file: "mbti-analyzer-prompt.md"
+    version: "1.0"
+    tokens: 1200
+    description: "MBTI personality type identification"
+    framework: "mbti"
+
+  enneagram:
+    file: "enneagram-analyzer-prompt.md"
+    version: "1.0"
+    tokens: 1200
+    description: "Enneagram personality type analysis"
+    framework: "enneagram"
+
+  synthesis:
+    file: "profile-synthesis-prompt.md"
+    version: "1.0"
+    tokens: 1200
+    description: "Integrated profile synthesis and conflict resolution"
+    framework: "all"
+
+  rag_instructions:
+    file: "rag-prompt-instructions.md"
+    version: "1.0"
+    tokens: 500
+    description: "RAG integration instructions for context enhancement"
+    framework: "all"
+
+  engineering_guide:
+    file: "prompt-engineering-guide.md"
+    version: "1.0"
+    tokens: 0  # Reference documentation, not used in analysis
+    description: "Best practices for prompt development and iteration"
+    framework: "all"
+
+# ============================================================================
+# FRAMEWORK CONFIGURATIONS
+# ============================================================================
+
+frameworks:
+
+  # DISC Configuration
+  disc:
+    enabled: true
+    version: "1.0"
+    dimensions:
+      - dominance
+      - influence
+      - steadiness
+      - conscientiousness
+
+    # Score configuration
+    scoring:
+      min_score: 0
+      max_score: 100
+      scale: "linear"  # linear, percentile, normalized
+
+      # Confidence thresholds
+      confidence:
+        high: 0.85      # 85%+ confidence
+        moderate: 0.70  # 70-85% confidence
+        low: 0.50       # 50-70% confidence
+        very_low: 0.30  # Below 50%
+
+      # Minimum evidence requirements
+      min_evidence_threshold: 3  # At least 3 supporting indicators
+
+    # Blended styles
+    blends_enabled: true
+    blend_threshold: 10  # If secondary score within 10 of primary, blend
+
+    # Primary/secondary style determination
+    primary_min_difference: 15  # Primary must be 15+ points higher than secondary
+
+    # Data sources
+    data_sources:
+      - path: "../data/disc-indicators.yaml"
+        type: "keyword_patterns"
+      - path: "../data/communication-styles.yaml"
+        type: "behavioral_patterns"
+
+  # MBTI Configuration
+  mbti:
+    enabled: true
+    version: "1.0"
+    dimensions:
+      - EI  # Extraversion/Introversion
+      - SN  # Sensing/Intuition
+      - TF  # Thinking/Feeling
+      - JP  # Judging/Perceiving
+
+    # 16 possible types
+    types:
+      - INTJ
+      - INTP
+      - ENTJ
+      - ENTP
+      - INFJ
+      - INFP
+      - ENFJ
+      - ENFP
+      - ISTJ
+      - ISFJ
+      - ESTJ
+      - ESFJ
+      - ISTP
+      - ISFP
+      - ESTP
+      - ESFP
+
+    # Type confidence
+    confidence:
+      very_high: 0.90  # Clear preference
+      high: 0.80       # Strong preference
+      moderate: 0.70   # Moderate preference
+      slight: 0.60     # Slight preference
+      ambiguous: 0.50  # Could go either way
+
+    # Dimension scoring (-10 to +10 scale)
+    dimension_scale:
+      min: -10
+      max: 10
+      neutral: 0
+
+    # Data sources
+    data_sources:
+      - path: "../data/mbti-patterns.yaml"
+        type: "cognitive_patterns"
+
+  # Enneagram Configuration
+  enneagram:
+    enabled: true
+    version: "1.0"
+    types:
+      - 1  # Reformer
+      - 2  # Helper
+      - 3  # Achiever
+      - 4  # Individualist
+      - 5  # Investigator
+      - 6  # Skeptic
+      - 7  # Enthusiast
+      - 8  # Challenger
+      - 9  # Peacemaker
+
+    # Wing support (a/b for adjacent types)
+    wings_enabled: true
+    wing_options:
+      - "a"  # Wing toward lower number
+      - "b"  # Wing toward higher number (9w1 not 9w0)
+
+    # Type confidence
+    confidence:
+      very_high: 0.85  # Strong multiple indicators
+      high: 0.75       # Clear indicators
+      moderate: 0.65   # Multiple indicators
+      low: 0.50        # Some indicators
+      uncertain: 0.40  # Ambiguous
+
+    # Stress/growth tracking
+    stress_growth:
+      enabled: true
+      indicator_detection: true  # Can identify stress/growth patterns
+
+    # Data sources
+    data_sources:
+      - path: "../data/enneagram-traits.yaml"
+        type: "motivation_patterns"
+      - path: "../data/cognitive-patterns.yaml"
+        type: "behavioral_patterns"
+
+# ============================================================================
+# OUTPUT CONFIGURATION
+# ============================================================================
+
+output:
+
+  # Format requirements
+  format:
+    type: "json"                # Output must be valid JSON
+    schema_validation: true     # Validate against JSON schema
+    pretty_print: true          # Pretty-print JSON output
+
+  # Content structure
+  include:
+    analysis_metadata: true     # Timestamp, language, version
+    disc_analysis: true         # DISC scores and indicators
+    mbti_analysis: true         # MBTI type and dimensions
+    enneagram_analysis: true    # Enneagram type and motivations
+    communication_patterns: true # Speech patterns and style
+    synthesized_profile: true   # Integrated profile summary
+    framework_comparison: true  # How frameworks align/diverge
+    quality_metrics: true       # Confidence and quality scores
+    recommendations: true       # Actionable recommendations
+
+  # Confidence requirements
+  minimum_confidence:
+    disc: 0.65                  # Minimum DISC confidence to include
+    mbti: 0.65                  # Minimum MBTI confidence to include
+    enneagram: 0.60             # Minimum Enneagram confidence to include
+    synthesis: 0.70             # Minimum synthesis confidence to include
+
+  # Evidence requirements
+  evidence:
+    include_quotes: true        # Include direct quotes from transcription
+    max_quotes_per_indicator: 2 # Limit quotes to avoid verbosity
+    include_reasoning: true     # Explain reasoning for each assessment
+
+  # Size limits
+  max_output_tokens: 2048       # Maximum response tokens
+  max_summary_length: 300       # Max characters for summaries
+  max_indicators_per_type: 10   # Max indicators to list
+
+# ============================================================================
+# LANGUAGE CONFIGURATION
+# ============================================================================
+
+language:
+
+  # Supported languages
+  supported:
+    - en  # English
+    - pt  # Portuguese (both pt-BR and pt-PT)
+
+  # Language detection
+  detection:
+    enabled: true
+    model: "auto"  # Use model's detection or specify
+    confidence_threshold: 0.70
+
+  # Language-specific patterns
+  patterns:
+    english:
+      - path: "../data/disc-indicators.yaml"
+        section: "dominance.phrases"
+    portuguese:
+      - path: "../data/disc-indicators.yaml"
+        section: "dominance.phrases_pt"  # If available
+
+  # Code-switching handling
+  code_switching:
+    enabled: true
+    detection: true
+    handling: "analyze_per_language"  # Analyze each language separately
+
+  # Translation (if needed)
+  translation:
+    enabled: false  # Don't translate; analyze in original language
+    target_language: null
+
+# ============================================================================
+# RAG CONFIGURATION
+# ============================================================================
+
+rag:
+
+  # Enable/disable RAG
+  enabled: true
+
+  # Vector store configuration
+  vector_store:
+    type: "faiss"               # FAISS index for similarity search
+    embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+    embedding_dim: 384
+    metric: "cosine"            # Cosine similarity
+
+  # Index configuration
+  index:
+    base_path: "../data/faiss_indices/"
+    indices:
+      - name: "disc_patterns"
+        type: "behavioral"
+      - name: "mbti_patterns"
+        type: "cognitive"
+      - name: "enneagram_patterns"
+        type: "motivation"
+      - name: "examples"
+        type: "reference"
+      - name: "linguistic"
+        type: "speech"
+
+  # Retrieval configuration
+  retrieval:
+    top_k: 5                    # Retrieve top 5 most relevant
+    similarity_threshold: 0.70  # Only items with >0.70 similarity
+    query_expansion: true       # Use synonym expansion
+    multi_stage: true           # Use multi-stage retrieval
+
+  # Context integration
+  context:
+    max_tokens: 400             # Max tokens for retrieved context
+    insertion_point: "before_transcription"  # Where to insert context
+    formatting: "bulleted_list" # How to format retrieved context
+
+  # Priority weighting
+  weights:
+    transcription: 0.70         # 70% weight to actual transcription
+    retrieved_patterns: 0.20    # 20% weight to retrieved patterns
+    examples: 0.10              # 10% weight to retrieved examples
+
+  # Conflict handling
+  conflict_handling:
+    prioritize: "transcription"  # If RAG conflicts with transcription, trust transcription
+    document_conflicts: true     # Note conflicts in output
+    adjust_confidence: true      # Reduce confidence if conflicts
+
+# ============================================================================
+# QUALITY ASSURANCE
+# ============================================================================
+
+quality:
+
+  # Validation rules
+  validation:
+    schema_validation: true     # Validate JSON schema
+    score_range_validation: true # Check DISC 0-100, etc.
+    required_fields: true       # Check all required fields present
+    confidence_validation: true # Check 0.0-1.0 confidence scores
+
+  # Quality checks
+  checks:
+    evidence_grounding: true    # All claims must cite evidence
+    hallucination_detection: true  # Detect unsupported claims
+    consistency_check: true     # Check internal consistency
+    type_agreement: true        # Check framework agreement
+
+  # Quality metrics to calculate
+  metrics:
+    completeness: true          # How complete is analysis?
+    coherence: true             # Is analysis coherent?
+    consistency: true           # Is analysis consistent?
+    evidence_strength: true     # How strong is evidence?
+
+  # Thresholds
+  thresholds:
+    min_completeness: 0.80      # At least 80% complete
+    min_coherence: 0.75         # At least 75% coherent
+    min_consistency: 0.85       # At least 85% consistent
+
+  # Failure handling
+  on_failure:
+    action: "flag_for_review"   # Flag output for human review
+    notify: true                # Notify about quality issues
+    confidence_reduction: true  # Reduce confidence score
+
+# ============================================================================
+# PERFORMANCE OPTIMIZATION
+# ============================================================================
+
+performance:
+
+  # Caching
+  caching:
+    enabled: true
+    ttl: 86400  # 24 hours
+    cache_types:
+      - "pattern_matches"       # Cache pattern matching results
+      - "rag_retrievals"        # Cache RAG results
+      - "embeddings"            # Cache text embeddings
+
+  # Batch processing
+  batch_processing:
+    enabled: true
+    batch_size: 5               # Process 5 transcriptions at once
+    deduplication: true         # Deduplicate identical transcriptions
+
+  # Timeout configuration
+  timeouts:
+    analysis_timeout: 30        # 30 seconds per analysis
+    rag_timeout: 5              # 5 seconds for RAG retrieval
+    overall_timeout: 60         # 60 seconds total
+
+  # Resource limits
+  resources:
+    max_memory_mb: 2048         # Max 2GB memory
+    max_workers: 4              # Max 4 parallel workers
+    gpu_enabled: false          # GPU acceleration (if available)
+
+# ============================================================================
+# MONITORING AND LOGGING
+# ============================================================================
+
+monitoring:
+
+  # Logging configuration
+  logging:
+    level: "INFO"               # Log level: DEBUG, INFO, WARNING, ERROR
+    format: "json"              # JSON format for structured logging
+    outputs:
+      - "console"               # Log to console
+      - "file"                  # Log to file
+    file_path: "../logs/analysis.log"
+
+  # Metrics to track
+  metrics:
+    accuracy: true              # Track analysis accuracy
+    confidence: true            # Track confidence distribution
+    latency: true               # Track processing time
+    error_rate: true            # Track errors
+    framework_performance: true # Track per-framework accuracy
+    language_performance: true  # Track by language
+
+  # Alert thresholds
+  alerts:
+    accuracy_drop: 0.80         # Alert if accuracy < 80%
+    confidence_low: 0.75        # Alert if avg confidence < 0.75
+    high_error_rate: 0.05       # Alert if error rate > 5%
+    slow_processing: 20         # Alert if processing > 20 seconds
+
+  # Reporting
+  reporting:
+    daily_summary: true         # Generate daily summary
+    weekly_analysis: true       # Generate weekly analysis
+    monthly_review: true        # Generate monthly review
+
+# ============================================================================
+# FRAMEWORK CORRELATIONS AND REFERENCE MAPPINGS
+# ============================================================================
+
+correlations:
+
+  # DISC to MBTI
+  disc_to_mbti:
+    D:
+      primary: ["ENTJ", "ESTJ", "INTJ", "ISTP"]
+      secondary: ["ENFP", "ESTP"]
+
+    I:
+      primary: ["ENFP", "ENFJ", "ESFP", "ESFJ"]
+      secondary: ["ENTP", "ENTP"]
+
+    S:
+      primary: ["ISFJ", "ISFP", "ESFJ", "INFJ"]
+      secondary: ["ESFP", "ISFP"]
+
+    C:
+      primary: ["ISTJ", "INTJ", "INTP", "ISTP"]
+      secondary: ["ISFJ", "INFJ"]
+
+  # DISC to Enneagram
+  disc_to_enneagram:
+    D:
+      primary: [8, 3]
+      secondary: [1, 5]
+
+    I:
+      primary: [3, 7, 2]
+      secondary: [4, 9]
+
+    S:
+      primary: [2, 9, 6]
+      secondary: [1, 4]
+
+    C:
+      primary: [1, 5, 6]
+      secondary: [4, 3]
+
+  # MBTI to Enneagram
+  mbti_to_enneagram:
+    E:
+      correlated_with: [3, 7, 8]
+
+    I:
+      correlated_with: [4, 5, 9]
+
+    T:
+      correlated_with: [1, 3, 5, 8]
+
+    F:
+      correlated_with: [2, 4, 6, 9]
+
+    J:
+      correlated_with: [1, 3, 6]
+
+    P:
+      correlated_with: [4, 5, 7, 9]
+
+# ============================================================================
+# VERSIONING AND UPDATES
+# ============================================================================
+
+versioning:
+
+  # Current versions
+  versions:
+    system_prompt: "1.0"
+    disc_prompt: "1.0"
+    mbti_prompt: "1.0"
+    enneagram_prompt: "1.0"
+    synthesis_prompt: "1.0"
+    rag_instructions: "1.0"
+
+  # Version compatibility
+  compatibility:
+    mistral_versions: ["7B"]
+    ollama_min_version: "0.1.0"
+    python_min_version: "3.8"
+
+  # Update schedule
+  update_schedule:
+    daily_monitoring: true
+    weekly_review: true
+    monthly_update_check: true
+    quarterly_major_review: true
+    annual_framework_validation: true
+
+  # Changelog location
+  changelog: "CHANGELOG.md"
+
+# ============================================================================
+# DEPLOYMENT CONFIGURATION
+# ============================================================================
+
+deployment:
+
+  # Environment
+  environment: "production"
+
+  # API endpoints
+  api:
+    base_url: "http://localhost:11434"  # Ollama default
+    model_endpoint: "/api/generate"
+    timeout: 60
+
+  # Database configuration (if needed)
+  database:
+    enabled: false
+    type: "mongodb"
+    connection_string: null
+
+  # Cache backend
+  cache:
+    backend: "redis"
+    host: "localhost"
+    port: 6379
+    db: 0
+
+# End of configuration file

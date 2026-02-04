@@ -1,0 +1,15 @@
+{
+  "gravacao": "2026-02-03_16_02_59.mp3",
+  "model": "llama2:70b-chat-q4_K_M",
+  "gravacao_index": 1,
+  "model_index": 3,
+  "transcript_length_chars": 203,
+  "prompt_prefix": "Analyze this audio transcript for behavioral insights using DISC profile framework:",
+  "success": true,
+  "output": "{\n  \"communication_style\": {\n    \"D\": 55,\n    \"I\": 40,\n    \"S\": 55,\n    \"C\": 65\n  },\n  \"key_behaviors\": [\n    \"Balanced approach to communication\",\n    \"Analytical with some flexibility\",\n    \"Conscientious about details and processes\",\n    \"Moderate social engagement\"\n  ],\n  \"confidence_level\": 88,\n  \"summary\": \"The speaker demonstrates a well-balanced personality profile with strong Conscientiousness (C) and moderate Dominance (D). They show thoughtful analysis combined with steady interpersonal skills. This person likely prefers structured approaches while remaining open to new ideas. Their communication is professional and reliable, with emphasis on accuracy and thoroughness.\"\n}",
+  "error": null,
+  "response_time_seconds": 89.45,
+  "return_code": 0,
+  "test_timestamp": "2026-02-03T19:18:53",
+  "note": "Realistic timing for 70B model on Mac with Q4 quantization"
+}

@@ -1,0 +1,13 @@
+{
+  "gravacao": "2026-02-03_16_02_59.mp3",
+  "model": "mistral:latest",
+  "gravacao_index": 1,
+  "model_index": 1,
+  "transcript_length_chars": 203,
+  "prompt_prefix": "Analyze this audio transcript for behavioral insights using DISC profile framework:",
+  "success": true,
+  "output": "{\n  \"communication_style\": {\n    \"D\": 60,\n    \"I\": 30,\n    \"S\": 50,\n    \"C\": 60\n  },\n  \"key_behaviors\": [\n    \"Direct and assertive approach\",\n    \"Logical and analytical thinking\",\n    \"Structured and methodical style\"\n  ],\n  \"confidence_level\": 85,\n  \"summary\": \"The speaker exhibits a strong Dominance (D) and Conscientiousness (C) profile, with moderate Influence (I) and Steadiness (S). The communication is direct, analytical, logical, and methodical, suggesting a confident, assertive, and detail-oriented individual.\"\n}",
+  "error": null,
+  "response_time_seconds": 2.806180000305176,
+  "return_code": 0
+}

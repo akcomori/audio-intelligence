@@ -1,0 +1,313 @@
+# Enneagram Type Indicators Database
+# Behavioral and linguistic patterns for Enneagram assessment
+# 9 main types with two wings each (e.g., 8w7, 8w9)
+
+types:
+  type_1:
+    name: "The Reformer"
+    core_fear: "Being wrong or corrupt"
+    core_desire: "To be good, balanced, virtuous"
+    keywords:
+      - correto
+      - princípio
+      - melhoria
+      - padrão
+      - dever
+      - crítica
+      - perfeição
+      - certo/errado
+    behaviors:
+      - critical of self and others
+      - high standards
+      - principled
+      - responsible
+      - focused on improvement
+      - moral compass
+    indicators:
+      - "isso está errado"
+      - "deveria ser"
+      - "o correto é"
+      - "padrão de qualidade"
+      - perfectionist comments
+    under_stress: "Type 4 (withdrawn, emotional, critic)"
+    when_healthy: "Type 7 (joyful, optimistic, flexible)"
+    wings:
+      "1w9": "More laid-back, idealistic reformer"
+      "1w2": "More help-focused, people-oriented reformer"
+
+  type_2:
+    name: "The Helper"
+    core_fear: "Being unwanted or uncared for"
+    core_desire: "To feel loved and valued"
+    keywords:
+      - ajudar
+      - pessoas
+      - relação
+      - apoio
+      - carinho
+      - generoso
+      - lealdade
+      - conectar
+    behaviors:
+      - focuses on others' needs
+      - warm and caring
+      - people-pleaser tendencies
+      - relational
+      - supportive
+      - emotional expression
+    indicators:
+      - "como posso ajudar"
+      - "me importa com você"
+      - "vou estar aí para"
+      - "você precisa de"
+      - caring language
+    under_stress: "Type 8 (controlling, aggressive)"
+    when_healthy: "Type 4 (self-aware, balanced)"
+    wings:
+      "2w1": "More principled, helpful activist"
+      "2w3": "More achievement-focused helper"
+
+  type_3:
+    name: "The Achiever"
+    core_fear: "Being worthless without achievement"
+    core_desire: "To feel successful and valuable"
+    keywords:
+      - sucesso
+      - resultado
+      - eficiência
+      - meta
+      - performance
+      - imagem
+      - competição
+      - validação
+    behaviors:
+      - goal-oriented
+      - image-conscious
+      - competitive
+      - efficient
+      - results-focused
+      - ambitious
+    indicators:
+      - "conseguir o resultado"
+      - "mais rápido que"
+      - "ganhar"
+      - "success metrics"
+      - competitive language
+    under_stress: "Type 9 (withdrawn, avoidant)"
+    when_healthy: "Type 6 (thoughtful, loyal)"
+    wings:
+      "3w2": "More people-oriented achiever"
+      "3w4": "More individualistic achiever"
+
+  type_4:
+    name: "The Individualist"
+    core_fear: "Having no identity, being ordinary"
+    core_desire: "To find meaning and authenticity"
+    keywords:
+      - autêntico
+      - significado
+      - profundo
+      - diferente
+      - emoção
+      - único
+      - verdade
+      - sensibilidade
+    behaviors:
+      - emotionally expressive
+      - introspective
+      - creative
+      - individualistic
+      - sensitive
+      - seeks depth
+    indicators:
+      - "sinto que"
+      - "isso é profundo"
+      - "único"
+      - "verdade sobre mim"
+      - emotional intensity
+    under_stress: "Type 2 (people-pleasing, needy)"
+    when_healthy: "Type 1 (principled, organized)"
+    wings:
+      "4w3": "More ambitious, image-aware"
+      "4w5": "More withdrawn, intellectual"
+
+  type_5:
+    name: "The Investigator"
+    core_fear: "Being incompetent, not understanding"
+    core_desire: "To understand and be capable"
+    keywords:
+      - entender
+      - análise
+      - conhecimento
+      - sistema
+      - teoria
+      - observação
+      - distância
+      - expertise
+    behaviors:
+      - analytical
+      - withdrawn
+      - knowledge-seeking
+      - observant
+      - detached
+      - expert-focused
+    indicators:
+      - "preciso entender"
+      - "deixa eu pesquisar"
+      - "segundo a teoria"
+      - "os dados mostram"
+      - analytical language
+    under_stress: "Type 7 (scattered, hyperactive)"
+    when_healthy: "Type 8 (assertive, confident)"
+    wings:
+      "5w4": "More emotional, individualistic"
+      "5w6": "More cautious, loyal"
+
+  type_6:
+    name: "The Skeptic"
+    core_fear: "Being without guidance, support"
+    core_desire: "To feel secure and supported"
+    keywords:
+      - confiança
+      - lealdade
+      - cautela
+      - segurança
+      - dúvida
+      - preparado
+      - responsabilidade
+      - apoio
+    behaviors:
+      - loyal to group/people
+      - skeptical and questioning
+      - anxious about decisions
+      - responsible
+      - cautious
+      - seeks clarity
+    indicators:
+      - "tenho dúvida"
+      - "não tenho certeza"
+      - "deixa verificar"
+      - "preciso de confirmação"
+      - questioning language
+    under_stress: "Type 3 (scattered achieving, image)"
+    when_healthy: "Type 9 (calm, peaceful)"
+    wings:
+      "6w5": "More anxious, analytical"
+      "6w7": "More friendly, adventurous"
+
+  type_7:
+    name: "The Enthusiast"
+    core_fear: "Being trapped or missing out"
+    core_desire: "To be happy and satisfied"
+    keywords:
+      - possibilidade
+      - aventura
+      - diversão
+      - otimismo
+      - variedade
+      - energia
+      - experiência
+      - escape
+    behaviors:
+      - enthusiastic
+      - optimistic
+      - scattered
+      - experience-seeking
+      - future-focused
+      - avoids pain
+    indicators:
+      - "isso seria incrível"
+      - "vamos tentar"
+      - "próxima coisa"
+      - "possibilidades são"
+      - upbeat language
+    under_stress: "Type 1 (critical, rigid)"
+    when_healthy: "Type 5 (focused, thoughtful)"
+    wings:
+      "7w6": "More cautious, loyal"
+      "7w8": "More assertive, adventurous"
+
+  type_8:
+    name: "The Challenger"
+    core_fear: "Being controlled or powerless"
+    core_desire: "To be strong, in control"
+    keywords:
+      - poder
+      - controle
+      - honestidade
+      - direto
+      - confronto
+      - domínio
+      - determinação
+      - força
+    behaviors:
+      - direct and confrontational
+      - power-focused
+      - confident
+      - protective
+      - commanding presence
+      - challenge authority
+    indicators:
+      - "vou fazer"
+      - "eu decido"
+      - "isso não vai"
+      - "tem que ser"
+      - commanding language
+    under_stress: "Type 5 (withdrawn, analytical)"
+    when_healthy: "Type 2 (empathetic, supportive)"
+    wings:
+      "8w7": "More aggressive, fun-loving"
+      "8w9": "More calm, protective"
+
+  type_9:
+    name: "The Peacemaker"
+    core_fear: "Conflict, being separated"
+    core_desire: "To feel peace and harmony"
+    keywords:
+      - harmonia
+      - paz
+      - concordância
+      - aceitação
+      - estabilidade
+      - compreensão
+      - consenso
+      - calma
+    behaviors:
+      - conflict-avoidant
+      - accommodating
+      - calm presence
+      - agreeable
+      - passive at times
+      - seeks agreement
+    indicators:
+      - "tudo bem"
+      - "não é problema"
+      - "vamos concordar"
+      - "faz sentido"
+      - agreeable language
+    under_stress: "Type 6 (anxious, doubtful)"
+    when_healthy: "Type 3 (assertive, goal-oriented)"
+    wings:
+      "9w8": "More assertive, commander-like"
+      "9w1": "More principled, idealistic"
+
+# Integration with other systems
+correlation_with_disc:
+  type_8: "Dominant (D)"
+  type_3: "Influence (I)"
+  type_7: "Influence (I)"
+  type_2: "Steadiness (S)"
+  type_9: "Steadiness (S)"
+  type_6: "Conscientiousness (C)"
+  type_5: "Conscientiousness (C)"
+  type_1: "Conscientiousness (C)"
+  type_4: "Variable (often I or S)"
+
+scoring:
+  method: "fear_and_desire_matching"
+  calculation: |
+    1. Identify spoken fears/desires
+    2. Identify behavioral patterns
+    3. Count keyword matches
+    4. Determine wing (which adjacent type shows more?)
+    5. Confidence based on pattern strength

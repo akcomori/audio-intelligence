@@ -1,0 +1,206 @@
+# DISC Behavioral Indicators Database
+# Linguistic patterns and indicators for DISC assessment
+# Based on communication style and behavioral cues
+
+dominance:
+  description: "Results-focused, decisive, competitive, direct"
+  keywords:
+    - resultado
+    - decisão
+    - rápido
+    - eficiência
+    - direto
+    - vamos fazer
+    - eu decido
+    - objetivo
+    - meta
+    - performance
+    - competição
+    - poder
+    - controle
+  phrases:
+    - "vamos fazer"
+    - "eu decido"
+    - "precisa ser rápido"
+    - "isso não funciona"
+    - "o resultado é"
+    - "temos que"
+    - "vai ser assim"
+    - "corta a conversa"
+  tone:
+    - assertivo
+    - imperativo
+    - direto
+    - confiante
+  behaviors:
+    - fala rápido
+    - domina conversa
+    - pouco tempo para detalhes
+    - move para ação rápido
+    - desafia autoridade
+    - competitive
+  speech_patterns:
+    - "I will"
+    - "I decided"
+    - "We must"
+    - "Here's the bottom line"
+  risk_level: "high_risk_taker"
+
+influence:
+  description: "People-focused, enthusiastic, sociable, persuasive"
+  keywords:
+    - equipe
+    - pessoas
+    - empolgante
+    - ideia
+    - juntos
+    - celebrate
+    - adorei
+    - fantástico
+    - incrível
+    - entusiasmo
+    - otimismo
+    - network
+    - conexão
+  phrases:
+    - "o que acham"
+    - "vamos celebrar"
+    - "adorei"
+    - "isso é empolgante"
+    - "as pessoas gostam"
+    - "vamos juntos"
+    - "que ideia incrível"
+    - "conta mais"
+  tone:
+    - entusiasmado
+    - social
+    - expressivo
+    - emotivo
+  behaviors:
+    - fala muito
+    - interrompe para contribuir
+    - busca aprovação
+    - influencia outros
+    - stories e anedotas
+    - energia em grupo
+  speech_patterns:
+    - "We all agree"
+    - "People love it"
+    - "Let's make it fun"
+    - "Everyone says"
+  risk_level: "moderate_risk_taker"
+
+steadiness:
+  description: "Team-oriented, supportive, patient, reliable"
+  keywords:
+    - equipe
+    - apoio
+    - paciência
+    - consistência
+    - conforto
+    - leal
+    - ajudar
+    - proteger
+    - estável
+    - continuidade
+    - harmonia
+    - cooperação
+  phrases:
+    - "como posso ajudar"
+    - "vou apoiar você"
+    - "sem pressa"
+    - "vamos fazer juntos"
+    - "estou aqui para"
+    - "não é problema"
+    - "tudo bem para mim"
+    - "vamos devagar"
+  tone:
+    - amigável
+    - paciente
+    - calmante
+    - reconfortante
+  behaviors:
+    - ouve muito
+    - pausas longas
+    - reflexivo
+    - loyal
+    - evita conflito
+    - compromisso
+  speech_patterns:
+    - "We should consider"
+    - "I'm here to help"
+    - "Let's take time"
+    - "How can I support you"
+  risk_level: "low_risk_taker"
+
+conscientiousness:
+  description: "Detail-focused, accurate, systematic, compliant"
+  keywords:
+    - detalhes
+    - análise
+    - processo
+    - qualidade
+    - precisão
+    - dados
+    - verificar
+    - conformidade
+    - sistema
+    - documenta
+    - correto
+    - standards
+  phrases:
+    - "os detalhes são"
+    - "deixa eu verificar"
+    - "segundo os dados"
+    - "o processo é"
+    - "precisa estar correto"
+    - "vou analisar"
+    - "quais são os critérios"
+    - "que documentação temos"
+  tone:
+    - analítico
+    - preciso
+    - formal
+    - cauteloso
+  behaviors:
+    - foca em detalhes
+    - questiona números
+    - quer conformidade
+    - quer documentação
+    - lê termos pequenos
+    - perfeccionista
+  speech_patterns:
+    - "The data shows"
+    - "According to standards"
+    - "I need to verify"
+    - "What are the exact specifications"
+  risk_level: "very_low_risk_taker"
+
+# Scoring formula
+scoring:
+  method: "pattern_frequency"
+  calculation: |
+    For each speaker:
+    1. Count keyword matches in their speech
+    2. Weight phrases 2x more than keywords
+    3. Add tone and behavior observations (+5 each)
+    4. Normalize to 0-100 scale
+    5. Calculate primary style as highest score
+
+  confidence:
+    exact_match: 0.95
+    strong_match: 0.85
+    moderate_match: 0.70
+    weak_match: 0.50
+    no_match: 0.10
+
+# Blended styles
+blends:
+  "DI": "The Persuader - Drives results through people"
+  "DC": "The Manager - Drives results through process"
+  "ID": "The Connector - Influences through action"
+  "IS": "The Supporter - Influences through teamwork"
+  "SC": "The Specialist - Steady with high standards"
+  "SI": "The Team Builder - Steady and people-focused"
+  "CD": "The Analyst - Detailed with directness"
+  "CS": "The Steady Analyst - Detailed but supportive"

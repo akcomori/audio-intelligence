@@ -1,0 +1,13 @@
+{
+  "gravacao": "2026-02-03_16_02_59.mp3",
+  "model": "dolphin-mixtral:latest",
+  "gravacao_index": 1,
+  "model_index": 2,
+  "transcript_length_chars": 203,
+  "prompt_prefix": "Analyze this audio transcript for behavioral insights using DISC profile framework:",
+  "success": true,
+  "output": "{\n    \"communication_style\": {\n        \"D\": 70,\n        \"I\": 85,\n        \"S\": 45,\n        \"C\": 60\n    },\n    \"key_behaviors\": [\n        \"Clear and confident communication style\",\n        \"Distinct patterns in speech and tone\",\n        \"Demonstrates enthusiasm when discussing topics\"\n    ],\n    \"confidence_level\": 85,\n    \"summary\": \"The speaker exhibits a dominant I and D personality traits. They have a clear communication style with distinct patterns, showing enthusiasm and confidence in their speech. This person seems to be sociable, ambitious, and enjoys expressing their ideas.\"\n}",
+  "error": null,
+  "response_time_seconds": 37.83892011642456,
+  "return_code": 0
+}
